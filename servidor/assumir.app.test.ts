@@ -68,9 +68,9 @@ async function preparar(o: { paradaHaMs?: number } = {}) {
   return { base, raiz, naTrabalho: await fora(trabalho, 'claude-desktop'), naPessoal: await fora(pessoal, 'claude-desktop'), noApp: await fora(app, 'claude-desktop') };
 }
 
-async function subir(base: string, extra: Record<string, string> = {}) {
+async function subir(base: string, extra: Record<string, string> = {}, plataforma: string = process.platform) {
   const sdk = sdkFalso();
-  const cfg = lerConfig({ QUADRO_ISESSIONS: path.join(base, 'iSessions'), QUADRO_DADOS: path.join(base, 'dados'), QUADRO_OCIOSA_MIN: '0', QUADRO_WEB: path.join(base, 'web'), QUADRO_REGISTRO_APP: '0', QUADRO_CHAVES: '0', QUADRO_SOQUETE: '0', ...extra }, base);
+  const cfg = lerConfig({ QUADRO_ISESSIONS: path.join(base, 'iSessions'), QUADRO_DADOS: path.join(base, 'dados'), QUADRO_OCIOSA_MIN: '0', QUADRO_WEB: path.join(base, 'web'), QUADRO_REGISTRO_APP: '0', QUADRO_CHAVES: '0', QUADRO_SOQUETE: '0', ...extra }, base, plataforma);
   const app = await criarApp(cfg, { rodar, home: base, abrirConsulta: sdk.abrir, env: { PATH: process.env.PATH } });
   apps.push(app);
   await app.ciclo();
@@ -311,7 +311,8 @@ test('"Continuar aqui" numa conta escolhida: a conversa é copiada para ela, e o
 
 test('"Continuar aqui" numa conta escolhida passa pelas travas de sempre: conversa em uso e simular', async () => {
   const { base, noApp } = await preparar();
-  const { app, sdk, salvo } = await subir(base);
+  // Como no macOS, onde só o `ps` diz o que está aberto (no Linux, sem ele, o `/proc` responde).
+  const { app, sdk, salvo } = await subir(base, {}, 'darwin');
   const id = noApp.id;
   const destino = path.join(base, 'conta-trabalho', 'projects', '-tmp-projeto');
 

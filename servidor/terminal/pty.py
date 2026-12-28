@@ -138,6 +138,9 @@ def principal(argumentos):
     signal.set_wakeup_fd(escrita_sinal, warn_on_full_buffer=False)
     for sinal in (signal.SIGCHLD, signal.SIGTERM, signal.SIGHUP, signal.SIGINT):
         signal.signal(sinal, lambda *_: None)
+    # O programa que saiu antes de o tratador existir (o exec que falhou, no Linux, sai na hora) não avisa mais: a primeira
+    # volta do laço confere por conta própria, em vez de esperar um sinal que já passou.
+    os.write(escrita_sinal, bytes([signal.SIGCHLD]))
     os.set_blocking(mestre, False)
 
     estado = {'limite': None, 'status': None, 'escravo': escravo}

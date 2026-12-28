@@ -686,7 +686,7 @@ test('o esforço escolhido viaja com o assunto, e na volta vale o da outra máqu
 
 test('caminho longo no destino: a recusa vem antes de a origem parar, sem worktree, sem commit e sem cópia', async () => {
   const remoto = await remotoVazio();
-  const servidor = await maquina('Servidor', { tokenLocal: true, remoto, nomeRepo: 'l'.repeat(120) });
+  const servidor = await maquina('Servidor', { tokenLocal: true, remoto, nomeRepo: 'l'.repeat(200) });
   const notebook = await maquina('Notebook', { remoto });
   await parear(notebook, servidor);
   const a = await comAssunto(notebook);

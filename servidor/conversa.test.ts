@@ -56,9 +56,9 @@ async function preparar(): Promise<Base> {
   return { base, contaA, contaB, raiz, externa: fora.id };
 }
 
-async function subir(b: Base, o: { simular?: boolean; aoAbrir?: (c: ConsultaFalsa) => void } = {}) {
+async function subir(b: Base, o: { simular?: boolean; aoAbrir?: (c: ConsultaFalsa) => void; plataforma?: string } = {}) {
   const sdk = sdkFalso({ aoAbrir: o.aoAbrir });
-  const cfg = lerConfig({ QUADRO_SIMULAR: o.simular ? '1' : '', QUADRO_ISESSIONS: path.join(b.base, 'iSessions'), QUADRO_DADOS: path.join(b.base, 'dados'), QUADRO_OCIOSA_MIN: '0' }, b.base);
+  const cfg = lerConfig({ QUADRO_SIMULAR: o.simular ? '1' : '', QUADRO_ISESSIONS: path.join(b.base, 'iSessions'), QUADRO_DADOS: path.join(b.base, 'dados'), QUADRO_OCIOSA_MIN: '0' }, b.base, o.plataforma ?? process.platform);
   const app = await criarApp(cfg, { rodar, home: b.base, abrirConsulta: sdk.abrir, env: { PATH: process.env.PATH, ANTHROPIC_API_KEY: 'x', CLAUDE_CONFIG_DIR: '/do-servidor' } });
   apps.push(app);
   await app.ciclo();
