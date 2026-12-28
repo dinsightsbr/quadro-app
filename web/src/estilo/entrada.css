@@ -1,0 +1,7 @@
+/* A tela de quem ainda não entrou: só o que fazer. */
+.entrada { max-width: 520px; margin: 14vh auto 0; padding: 0 24px; display: grid; align-content: start; gap: 12px; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.entrada h1 { margin: 0; font: 650 26px/1.2 var(--f-ui); letter-spacing: -.02em; color: var(--ink); }
+.entrada p { margin: 0; text-wrap: pretty; }
+.entrada-motivo { padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--line)); border-radius: 10px; background: var(--warn-weak); color: var(--ink); }
+.entrada-comando { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.entrada-comando code { font: 500 14px var(--f-mono); color: var(--ink); }

@@ -1,0 +1,56 @@
+/* A paleta de comandos (Cmd+K), a ajuda do "?", a dica do G e o modo denso. */
+
+.pal-fundo { position: fixed; inset: 0; z-index: 80; background: color-mix(in srgb, var(--bg) 45%, transparent); display: flex; justify-content: center; align-items: flex-start; padding-top: min(14vh, 120px); }
+.pal { width: min(640px, calc(100vw - 24px)); max-height: min(560px, calc(100vh - 40px)); display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line-2); border-radius: 14px; box-shadow: var(--sh-lg, var(--sh)); overflow: hidden; }
+.pal-campo { display: flex; align-items: center; gap: 9px; padding: 10px 14px; border-bottom: 1px solid var(--line); color: var(--ink-3); }
+.pal-campo:focus-within { border-bottom-color: var(--accent); }
+.pal-campo input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--ink); font: 400 15px var(--f-ui); padding: 4px 0; }
+.pal kbd, .atl kbd, .g-dica kbd { font: 500 10.5px var(--f-mono); color: var(--ink-2); border: 1px solid var(--line-2); border-radius: 5px; padding: 0 5px; background: var(--surface-2); white-space: nowrap; }
+.pal-lista { list-style: none; margin: 0; padding: 6px; overflow: auto; flex: 1; min-height: 0; }
+.pal-it { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 9px; border-radius: 9px; cursor: pointer; }
+.pal-it.ativo { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+.pal-it.off { cursor: default; }
+.pal-it.off .pal-txt b { color: var(--ink-3); }
+.pal-it.off .pal-txt small { color: var(--warn); }
+.pal-tipo { font: 500 10px var(--f-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+.pal-tipo.acao { color: var(--accent); }
+.pal-tipo.assunto { color: var(--ink-2); }
+.pal-txt { display: grid; gap: 1px; min-width: 0; }
+.pal-txt b { font-weight: 500; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pal-txt small { font-size: 11.5px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pal-nada { padding: 14px 10px; color: var(--ink-3); font-size: 13px; }
+.pal-pe { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 7px 14px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--ink-3); }
+.pal-sp { flex: 1; }
+.pal-nota { color: var(--ink-2); }
+
+.atl { position: fixed; z-index: 70; top: 76px; left: 50%; transform: translateX(-50%); width: min(720px, calc(100vw - 24px)); max-height: calc(100vh - 96px); overflow: auto; padding: 12px 16px 14px; background: var(--surface); border: 1px solid var(--line-2); border-radius: 13px; box-shadow: var(--sh-lg, var(--sh)); font-size: 13px; }
+.atl header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.atl header b { display: inline-flex; align-items: center; gap: 7px; }
+.atl-col { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 18px; }
+@media (max-width: 620px) { .atl-col { grid-template-columns: 1fr; } }
+.atl h3 { margin: 0 0 6px; font: 500 10.5px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.atl h3.atl-h { margin-top: 14px; }
+.atl dl { margin: 0; display: grid; gap: 5px; }
+.atl dl div { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.atl dt { font: 500 11.5px var(--f-mono); color: var(--ink); }
+.atl dd { margin: 0; color: var(--ink-2); }
+.atl-abas div { grid-template-columns: 64px minmax(0, 1fr) !important; }
+.atl-x { margin: 10px 0 0; font-size: 12px; color: var(--ink-3); }
+
+.g-dica { position: fixed; z-index: 70; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 6px 12px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line-2); box-shadow: var(--sh); font-size: 12px; color: var(--ink-2); }
+
+.top .ib[aria-pressed='true'] { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+
+/* ---------- modo denso: só espaçamento e um pouco de letra; nada some ---------- */
+:root[data-denso] .iw { padding-block: 14px 28px; }
+:root[data-denso] .ih h1 { font-size: 19px; }
+:root[data-denso] .ih p { margin: 3px 0 10px; font-size: 12.5px; }
+
+/* Lista */
+:root[data-denso] .lista-estado { gap: 1px; padding-top: 10px; }
+:root[data-denso] .le-gh { margin: 8px 0 2px; }
+:root[data-denso] .le-r { padding: 3px 10px; font-size: 12.5px; }
+:root[data-denso] .le-r b small { margin-top: 0; }
+
+/* Custos */
+:root[data-denso] .cst-lista, :root[data-denso] .cst-caros { padding: 3px 10px; }

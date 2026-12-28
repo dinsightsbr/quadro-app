@@ -1,0 +1,36 @@
+/* Acordar quando a espera termina: a faixa do painel, o "Acordar às" dos Detalhes, o botão do cartão e a fala do
+   Quadro no fio. A espera por algo de fora é azul neutro (--espera); âmbar só o aviso que pede a pessoa. */
+.retomar.acordar { --f: var(--espera); container-type: inline-size; }
+.retomar.acordar.pede { --f: var(--warn); }
+.retomar.acordar .ac-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.retomar.acordar .ac-linha { display: flex; align-items: center; justify-content: space-between; gap: 8px 10px; min-width: 0; }
+.retomar.acordar .ac-linha > .ac-oque, .retomar.acordar .ac-linha > b { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.retomar.acordar .ac-linha .btn { flex: none; white-space: nowrap; }
+.retomar.acordar .ac-seg { color: var(--ink-3); }
+.retomar.acordar .ac-pe { color: var(--ink-3); font-size: 12px; }
+.retomar.acordar { grid-template-columns: auto 1fr; }
+.retomar.acordar .ac-rodape { align-items: flex-end; }
+.retomar.acordar .ac-rodape .ac-pe { flex: 1 1 auto; min-width: 0; }
+@container (max-width: 380px) {
+  .retomar.acordar .ac-linha { flex-wrap: wrap; justify-content: flex-end; }
+}
+
+/* Nos Detalhes da sessão: "Acordar às [HH:MM] [Marcar]". */
+.ac-as { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; font-size: 12.5px; color: var(--ink-2); }
+.ac-as label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ac-as input[type='time'] { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line-2); border-radius: 7px; padding: 3px 6px; min-height: 28px; }
+.ac-as .ac-marcado { color: var(--espera); font-weight: 500; }
+.ac-as .rt-erro { color: var(--bad); flex-basis: 100%; }
+
+/* No cartão: o botão fica na linha da espera, sem mudar a altura dela (18 px). Armado, fica cheio. */
+.nagora > .nespera.com-acorda { display: flex; align-items: center; gap: 4px; }
+.nagora > .nespera.com-acorda > .esp { flex: 1 1 auto; }
+.nacorda { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 18px; padding: 0; border: 0; border-radius: 5px; background: transparent; color: var(--espera); cursor: pointer; }
+.nacorda:hover, .nacorda:focus-visible { background: color-mix(in srgb, var(--espera) 16%, transparent); }
+.nacorda[aria-pressed='true'] { background: var(--espera); color: var(--surface); }
+.nacorda:disabled { opacity: 0.5; cursor: default; }
+
+/* No fio: a mensagem que o Quadro mandou sozinho (a acordada) não é fala da pessoa. Fica à esquerda, com o nome. */
+.thread .ev.k-quadro .lab { color: var(--espera); font-weight: 600; }
+.thread .ev.k-quadro .bub { background: color-mix(in srgb, var(--espera) 9%, var(--surface)); border-color: color-mix(in srgb, var(--espera) 35%, var(--line)); }
+.thread .ev.k-quadro .rail i { background: var(--espera); }

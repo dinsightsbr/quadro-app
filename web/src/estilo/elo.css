@@ -1,0 +1,24 @@
+/* O elo com a issue e a medida: a linha do cartão e o bloco do painel. */
+
+/* Cartão: a linha das etiquetas tem lugar fixo; com ela, a zona do "agora" tem uma linha a menos (quadro/cartao.ts). */
+.nelo { flex: none; display: flex; align-items: center; gap: 8px; margin-top: 7px; font-size: 11.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; }
+.nelo .nissue, .nelo .nmed { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.nelo .nissue { flex: 0 1 auto; padding: 0 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); text-decoration: none; overflow: hidden; }
+.nelo .nissue:hover { border-color: var(--line-2); color: var(--ink); }
+.nelo .nissue b { font-weight: 600; }
+.nelo .nissue span { overflow: hidden; text-overflow: ellipsis; }
+.nelo .nmed { flex: none; margin-left: auto; }
+
+/* Painel: a issue e a medida do assunto aberto. */
+.elo .linha { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; }
+.elo .linha a { color: var(--ink); font-weight: 600; }
+.elo .fonte { color: var(--ink-3); font-size: 11.5px; }
+.elo form { display: flex; gap: 6px; margin-top: 6px; }
+.elo form input { flex: 1 1 auto; min-width: 0; }
+.elo .med { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.elo .med div { display: grid; gap: 1px; padding: 6px 8px; border-radius: 9px; background: var(--goal); border: 1px solid var(--line); }
+.elo .med span { font-size: 10.5px; color: var(--ink-3); }
+.elo .med b { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* No fluxo do bloco: a `.vazio` global (o quadro sem assunto, em app.css) é centralizada por cima de tudo. */
+.elo .vazio { position: static; transform: none; z-index: auto; max-width: none; text-align: left; pointer-events: auto; color: var(--ink-3); font-size: 12px; margin: 0; }
+

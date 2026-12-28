@@ -1,0 +1,658 @@
+/* As classes da interface. O CSS do React Flow vem numa camada (@layer xyflow); o daqui, fora de camada, sempre
+   vence. */
+
+/* ---------- base ---------- */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--f-ui); overflow: hidden; -webkit-font-smoothing: antialiased; }
+#raiz { height: 100%; display: flex; flex-direction: column; }
+.gut { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* O painel recebe o foco ao abrir: o contorno fica por dentro, que por fora o quadro o corta. */
+.panel:focus-visible { outline-offset: -2px; }
+.ic { flex: none; display: inline-block; vertical-align: -3px; }
+.mono { font-family: var(--f-mono); font-size: 11.5px; }
+.sp { flex: 1; }
+.err { color: var(--bad); font-size: 12px; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); border-radius: 9px; padding: 6px 11px; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.btn:hover:not(:disabled) { background: var(--surface-2); }
+.btn.pri { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.pri:hover:not(:disabled) { background: var(--ink); opacity: .88; }
+.btn.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+.btn.sm { padding: 4px 9px; font-size: 12px; border-radius: 8px; }
+.ib { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 8px; border: 0; background: none; color: var(--ink-2); padding: 0; }
+.ib:hover:not(:disabled) { background: var(--surface-2); color: var(--ink); }
+.ib.sm { width: 24px; height: 24px; border-radius: 6px; }
+.lnk { border: 0; background: none; padding: 0; color: var(--accent); font: inherit; cursor: pointer; }
+.lnk:hover { text-decoration: underline; }
+.pill { --t: var(--ink-3); display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; color: var(--t); border: 1px solid color-mix(in srgb, var(--t) 40%, transparent); background: color-mix(in srgb, var(--t) 11%, transparent); border-radius: 99px; padding: 1px 8px; font-size: 11.5px; font-weight: 500; }
+.pill.ok { --t: var(--ok); }
+.pill.aviso { --t: var(--warn); }
+.pill.ruim { --t: var(--bad); }
+.pill.feito { --t: var(--pr); }
+.pill.neutro { --t: var(--ink-3); }
+
+/* ---------- topo ---------- */
+.top { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding-block: 9px; background: var(--surface); border-bottom: 1px solid var(--line); position: relative; z-index: 10; flex: none; }
+.mark { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 14.5px; letter-spacing: -.01em; }
+.logo { flex: none; display: block; }
+.selo { font: 500 10.5px var(--f-mono); color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent); background: var(--warn-weak); border-radius: 99px; padding: 1px 8px; letter-spacing: 0; }
+.seg { display: inline-flex; gap: 2px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+.seg button { border: 0; background: none; color: var(--ink-2); padding: 5px 12px; border-radius: 7px; font-weight: 500; font-size: 13px; display: inline-flex; align-items: center; gap: 7px; }
+.seg button[aria-selected='true'] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, .2), 0 0 0 1px var(--line); }
+.count { font: 500 11px var(--f-mono); color: var(--ink-3); }
+.lendo { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.lendo i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 1.8s ease-out infinite; }
+.topdir { margin-left: auto; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px 10px; }
+
+/* ---------- telas ---------- */
+main { flex: 1; min-height: 0; position: relative; }
+.view { position: absolute; inset: 0; }
+.stage { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+.carga { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; color: var(--ink-3); font-size: 13px; }
+.carga b { color: var(--ink); font-weight: 600; font-size: 14px; }
+.vazio { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; max-width: min(420px, calc(100% - 48px)); text-align: center; color: var(--ink-3); font-size: 13.5px; pointer-events: none; }
+
+/* ---------- React Flow ---------- */
+.react-flow { --xy-background-color: var(--bg); --xy-minimap-background-color: var(--surface); --xy-minimap-mask-background-color: color-mix(in srgb, var(--bg) 55%, transparent); --xy-minimap-mask-stroke-color: var(--accent); font: inherit; color: inherit; }
+/* O fundo pontilhado é uma camada própria (will-change), um passo maior que o palco de cada lado: andar só a
+   desloca (Quadro.tsx, Fundo), sem repintar o palco. Só dentro do palco: "fundo" também é a classe do estado que espera
+   tarefa em segundo plano (.st.fundo), que com o position: absolute daqui ficava por cima do seletor de modelo. */
+.fundo-palco { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background-color: var(--bg); }
+.fundo-palco > .fundo { position: absolute; background-image: radial-gradient(circle, var(--dots) 1.1px, transparent 1.4px); will-change: transform; }
+/* Enquanto a pessoa anda pelo quadro (sem zoom), os cartões vão numa camada que só se desloca (Quadro.tsx,
+   onMoveStart). Só de perto (zoom de 45% para cima): de longe a camada é o quadro inteiro, e no WebKit andar com ela
+   ficou mais lento. */
+.movendo .react-flow__viewport { will-change: transform; }
+/* Escondido com visibility, e não opacity 0: no Chrome, cada opacidade vira um efeito à parte na pintura, e com
+   centenas de cartões à vista eram centenas de efeitos invisíveis para o navegador dividir em camadas a cada quadro. */
+.react-flow__handle { width: 0; height: 0; min-width: 0; min-height: 0; border: 0; background: none; visibility: hidden; pointer-events: none; }
+.react-flow__handle-right { transform: translate(0, -50%); }
+.react-flow__handle-left { transform: translate(0, -50%); }
+.react-flow__attribution { background: none; font: 10px var(--f-ui); padding: 2px 6px; }
+.react-flow__attribution a { color: var(--ink-3); }
+.has-panel .react-flow__attribution { display: none; }
+
+.region { position: absolute; inset: 0; border-radius: 24px; background: var(--region); border: 1px solid var(--region-line); }
+.rl { position: absolute; left: 18px; top: 17px; display: flex; align-items: center; gap: 7px; font: 500 13px var(--f-mono); color: var(--ink-2); white-space: nowrap; transform-origin: 0 0; transform: scale(var(--k, 1)); max-width: calc((100% - 36px) / var(--k, 1)); overflow: hidden; }
+.rl b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; flex-shrink: 99; }
+.rl small { font: 12px var(--f-ui); color: var(--ink-3); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.rl.longe small { display: none; }
+
+.linha path { fill: none; stroke: var(--edge); stroke-width: 1.7; }
+.linha circle { fill: var(--edge); }
+.linha.hl path { stroke: var(--c); stroke-width: 2.3; }
+.linha.hl circle { fill: var(--c); }
+.linha.flow path { stroke-dasharray: 6 7; animation: flow 1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -26; } }
+
+/* ---------- cartões ---------- */
+.node { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--sh); cursor: pointer; user-select: none; -webkit-user-select: none; transition: opacity .25s, border-color .15s, box-shadow .15s; }
+/* Por uma pintura, ao voltar de longe para perto (Quadro.tsx, ModoDeLonge): o esmaecido vira opacidade sem o fade. */
+.sem-transicao .node { transition: none; }
+.node:hover { border-color: var(--line-2); }
+.node.sel { border-color: var(--c); box-shadow: 0 0 0 1px var(--c), var(--sh); }
+.node.dim { opacity: .3; }
+.node.alvo { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), 0 0 0 7px color-mix(in srgb, var(--accent) 22%, transparent), var(--sh); opacity: 1; }
+.react-flow__node.dragging .node { cursor: grabbing; box-shadow: var(--sh-lg); }
+.topic { padding: 13px 14px 12px; }
+.child { padding: 11px 12px 12px; border-radius: 13px; }
+.nh { display: flex; align-items: center; gap: 8px; min-height: 24px; flex: none; }
+.ntitle { flex: none; font-weight: 600; font-size: 13.5px; letter-spacing: -.01em; margin-top: 6px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topic .ntitle { font-size: 15px; margin-top: 8px; }
+/* O lugar fixo de cada zona do cartão (o bloco principal, a zona do agora, os avisos) e o destaque de quem precisa
+   da pessoa ficam em cartao.css. */
+.av { margin-left: auto; flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 600 9.5px var(--f-mono); color: color-mix(in srgb, var(--c) 70%, var(--ink)); background: color-mix(in srgb, var(--c) 15%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 50%, transparent); }
+.av.lg { width: 34px; height: 34px; font-size: 11px; margin-left: 0; }
+.ngoal { flex: none; margin-top: 9px; padding: 9px 11px 10px; border-radius: 11px; background: var(--goal); border: 1px solid var(--line); }
+.gl { display: flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.ngoal p { margin: 3px 0 0; font: italic 400 18px/1.2 var(--f-goal); color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.nnow { flex: none; margin: 9px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.nfoot { display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; margin-top: auto; padding-top: 9px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; }
+.nfoot span { display: inline-flex; align-items: center; gap: 4px; flex: none; }
+.nfoot .nbr { flex: 0 1 auto; min-width: 0; }
+.nfoot .nbr b { font-weight: 400; overflow: hidden; text-overflow: ellipsis; }
+.st { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 500; color: var(--ink-3); white-space: nowrap; }
+.st i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.st.run { color: var(--accent); }
+.st.wait { color: var(--warn); }
+.st.done { color: var(--ok); }
+.st.queue { color: var(--ink-2); }
+/* Aguardando sua mensagem: o turno acabou sem pergunta. Neutro, sem âmbar: nada depende da pessoa. */
+.st.idle { color: var(--ink-2); }
+/* Precisa de você: o motivo, um por linha, em âmbar (no cartão, na lista, em Espera você e no compositor). */
+.precisa { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.precisa .pm, .nprecisa .pm { display: block; color: var(--warn); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nnow.nprecisa { display: block; }
+.nnow.nprecisa .pm:nth-child(n+3) { display: none; }.comp-precisa { font-size: 12.5px; }
+.st.run i { animation: pulse 1.8s ease-out infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 100% { box-shadow: 0 0 0 7px transparent; } }
+/* Quadro visto de longe (zoom abaixo de 45%): o cartão mostra só o estado e o título, em letra grande, e a cor da
+   conta vira uma faixa na borda. É o que deixa o "ver tudo" legível com dezenas de cartões. O cartão de longe é o
+   leve (nos.tsx), sem sombra nem transição: com centenas à vista, é o que pesa para pintar. No WebKit, o que mais
+   pesa é o recorte do cartão (overflow: hidden, pior com canto arredondado), depois o canto arredondado sozinho, a
+   opacidade de cada cartão esmaecido e a camada de andar. Por isso, de longe, o cartão não leva overflow: hidden,
+   border-radius, opacity, filter nem camada própria (will-change, transform). Sem o recorte, nada pode passar da
+   caixa: o estado e o título têm o recorte reto deles, num elemento sem posição (esse não pesa), e as linhas do
+   título de cada tipo cabem na altura do cartão. */
+.longe .node { border-left: 10px solid var(--c); transition: none; overflow: visible; border-radius: 0; }
+.longe .react-flow__node:not(.dragging) > .node:not(.sel):not(.alvo) { box-shadow: none; }
+.longe .node .ngoal, .longe .node .nnow, .longe .node .nfoot, .longe .node .av { display: none; }
+/* O estado encolhe com reticências se não couber ao lado do alerta ("Aguardando começar" não cabe na filha). */
+.longe .node .st { display: block; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 24px; }
+.longe .node .st i { display: inline-block; vertical-align: 1px; margin-right: 11px; width: 15px; height: 15px; }
+/* De longe o ponto não pulsa: a animação da sombra repinta o quadro o tempo todo, parado, e a 45% ela tem 3 px. */
+.longe .node .st.run i { animation: none; }
+.longe .node .apv { flex: none; font-size: 24px; gap: 6px; }
+.longe .node .apv .ic { width: 22px; height: 22px; }
+.longe .node .ntitle { font-size: 36px; line-height: 1.15; margin-top: 12px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.longe .child .ntitle { font-size: 24px; margin-top: 6px; -webkit-line-clamp: 2; line-clamp: 2; }
+/* Sem o recorte do cartão, o "+" (que de perto aparece pela metade, cortado na borda) é desenhado já pela metade. */
+.longe .node .plus { right: 0; width: 12px; padding-left: 4.5px; justify-items: start; border-right: 0; border-radius: 12px 0 0 12px; overflow: hidden; }
+/* De longe o esmaecido não usa opacity: no WebKit cada cartão com opacidade é uma camada de transparência, e com um
+   assunto aberto ou uma busca digitada são centenas. No lugar dela, as cores do cartão (fundo, borda, barra da conta,
+   tinta, estado, alerta e faixa da filha) vão misturadas com o fundo do quadro, nos mesmos 30%. */
+.longe .node.dim:not(.alvo) { opacity: 1; background: color-mix(in srgb, var(--surface) 30%, var(--bg)); border-color: color-mix(in srgb, var(--line) 30%, var(--bg)); border-left-color: color-mix(in srgb, var(--c) 30%, var(--bg)); color: color-mix(in srgb, var(--ink) 30%, var(--bg)); }
+.longe .topic.cor.dim:not(.alvo) { background: color-mix(in srgb, var(--qbg) 30%, var(--bg)); }
+.longe .node.dim:not(.alvo) .st { color: color-mix(in srgb, var(--ink-3) 30%, var(--bg)); }
+.longe .node.dim:not(.alvo) .st.run { color: color-mix(in srgb, var(--accent) 30%, var(--bg)); }
+.longe .node.dim:not(.alvo) .st.wait { color: color-mix(in srgb, var(--warn) 30%, var(--bg)); }
+.longe .node.dim:not(.alvo) .st.done { color: color-mix(in srgb, var(--ok) 30%, var(--bg)); }
+.longe .node.dim:not(.alvo) .st.queue, .longe .node.dim:not(.alvo) .st.idle { color: color-mix(in srgb, var(--ink-2) 30%, var(--bg)); }
+.longe .node.dim:not(.alvo) .apv { color: color-mix(in srgb, var(--warn) 30%, var(--bg)); }
+.longe .child.cor.dim:not(.alvo)::before { background: color-mix(in srgb, var(--q) 30%, var(--bg)); }
+/* Muito de longe (zoom abaixo de 20%, a classe muito-longe no palco): o cartão é um bloco sem texto. Ficam o fundo
+   (com a cor do assunto), a barra da conta e uma marca grande e reta na cor do estado, para ver de relance onde há
+   coisa acontecendo; com pedido de permissão esperando, o alerta também, sem o número. O título fica na dica do
+   cartão. A 20% a letra do título teria 7 px na tela, e pintar o texto de centenas de cartões é o que ainda pesava
+   para andar pelo quadro inteiro. */
+.muito-longe .node .ntitle { display: none; }
+.muito-longe .node .nh { gap: 20px; }
+.muito-longe .node .st, .muito-longe .node .apv { flex: none; font-size: 0; gap: 0; }
+.muito-longe .node .st i { vertical-align: top; margin: 0; width: 96px; height: 96px; border-radius: 0; }
+.muito-longe .node .apv .ic { width: 80px; height: 80px; }
+.soltar { position: absolute; z-index: 2000; transform: translate(-50%, -50%); padding: 3px 11px; border-radius: 99px; background: var(--accent); color: var(--bg); font-size: 12px; font-weight: 600; white-space: nowrap; pointer-events: none; box-shadow: var(--sh); }
+
+/* ---------- sobreposições do quadro ---------- */
+.ov { position: absolute; z-index: 4; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--sh); }
+/* A busca e os filtros ficam na faixa do topo de Assuntos (navegacao.css, .nv-faixa). */
+.tog[aria-pressed='true'] { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.conf { top: 14px; left: max(16px, env(safe-area-inset-left, 0px)); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 8px 8px 12px; max-width: min(460px, calc(100% - 32px)); font-size: 12.5px; color: var(--ink-2); }
+.conf.arq { padding-right: 36px; }
+.conf .arq-x { position: absolute; top: 6px; right: 6px; }
+.zm { right: max(16px, env(safe-area-inset-right, 0px)); bottom: 16px; display: flex; align-items: center; gap: 2px; padding: 4px; }
+.zl { font: 500 11.5px var(--f-mono); color: var(--ink-2); min-width: 42px; text-align: center; }
+.has-panel .zm { right: calc(min(492px, 100% - 24px) + 28px); }
+.react-flow__panel.react-flow__minimap { margin: 0; left: max(16px, env(safe-area-inset-left, 0px)); bottom: 16px; width: 188px; height: 124px; overflow: hidden; cursor: pointer; z-index: 4; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--sh); }
+.react-flow__minimap-node { vector-effect: non-scaling-stroke; stroke-width: 1px; stroke: transparent; }
+.react-flow__minimap-node.mr { fill: var(--region); stroke: var(--region-line); }
+.react-flow__minimap-node.mn { fill-opacity: .8; }
+.react-flow__minimap-node.mn.on { fill-opacity: 1; stroke: var(--ink); }
+.react-flow__minimap-mask { vector-effect: non-scaling-stroke; }
+.hint { left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; align-items: center; gap: 9px; padding: 5px 5px 5px 14px; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+.hint b { color: var(--ink); font-weight: 500; }
+.hint > i { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-3); }
+.has-panel .hint { display: none; }
+@media (max-width: 1180px) { .hint { display: none; } }
+
+/* ---------- painel do assunto ---------- */
+.panel { position: absolute; z-index: 6; top: 12px; right: max(12px, env(safe-area-inset-right, 0px)); bottom: 12px; width: min(492px, calc(100% - 24px)); background: var(--surface); border: 1px solid var(--line-2); border-radius: 18px; box-shadow: var(--sh-lg); display: flex; flex-direction: column; overflow: hidden; animation: slidein .26s cubic-bezier(.2, .8, .2, 1); }
+@keyframes slidein { from { transform: translateX(18px); opacity: 0; } }
+.ph { display: flex; align-items: center; gap: 4px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--line); flex: none; }
+.crumb { display: flex; align-items: center; gap: 5px; min-width: 0; font-size: 12.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; }
+.crumb > * { flex: none; }
+.crumb b { color: var(--ink); font-weight: 600; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; min-width: 40px; }
+.crumb .lnk { overflow: hidden; text-overflow: ellipsis; flex: 0 2 auto; min-width: 30px; }
+.tin { flex: 1; min-width: 0; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface-2); padding: 4px 8px; font-size: 13px; font-weight: 600; }
+.goalbox { padding: 14px 18px 13px; background: var(--goal); border-bottom: 1px solid var(--line); flex: none; }
+.goalbox .gl > span { margin-left: 4px; color: var(--ink-3); font-weight: 400; letter-spacing: 0; text-transform: none; }
+.goalbox .gl .ib { margin-left: auto; margin-block: -6px; }
+.gvazio { display: flex; align-items: baseline; gap: 10px; width: 100%; margin: 7px 0 10px; padding: 7px 11px; border: 1px dashed var(--line-2); border-radius: 11px; background: none; text-align: left; color: var(--ink-3); font: italic 400 19px/1.2 var(--f-goal); }
+.gvazio:hover { border-color: var(--accent); }
+.gvazio b { margin-left: auto; font: 500 12px var(--f-ui); color: var(--accent); white-space: nowrap; }
+.goalbox textarea { width: 100%; resize: none; border: 1px solid var(--line-2); border-radius: 11px; padding: 9px 11px; color: var(--ink); background: var(--surface); margin: 8px 0; font: italic 20px/1.25 var(--f-goal); }
+.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+/* Os blocos de cima ocupam a altura que têm; só encolhem (com rolagem própria) para o fio não ficar com menos de 160px. */
+.pinfo { flex: 0 1 auto; min-height: 0; overflow-y: auto; border-bottom: 1px solid var(--line); }
+.pinfo > :last-child { border-bottom: 0; }
+.accrow { display: flex; align-items: center; gap: 11px; padding: 10px 16px 10px 18px; border-bottom: 1px solid var(--line); }
+.accx { display: grid; gap: 3px; min-width: 0; flex: 1; }
+.accx b { font-size: 13px; font-weight: 600; }
+.accx > span { font-size: 12px; color: var(--ink-3); }
+.meters { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; color: var(--ink-3); }
+.mtg { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.mt { width: 44px; height: 4px; border-radius: 2px; background: var(--surface-3); overflow: hidden; flex: none; }
+.mt i { display: block; height: 100%; border-radius: 2px; }
+.meters small { font: 500 10.5px var(--f-mono); margin-right: 5px; white-space: nowrap; }
+.accwarn { display: flex; gap: 5px; flex-wrap: wrap; }
+/* A conta API: o gasto do mês no lugar dos medidores, e a lista à parte das contas de assinatura. */
+.meters.gasto .pago { font: 500 10.5px var(--f-mono); letter-spacing: .02em; color: var(--ink-2); }
+.meters.gasto .pill { font-size: 10.5px; }
+.accapi { display: grid; gap: 3px; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line-2); }
+.accapi .note, .contas.api .note { margin: 0 0 2px; padding: 0 6px; font-size: 12px; color: var(--ink-2); }
+.contas.api { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line-2); }
+.accopt.api { grid-template-columns: auto 76px minmax(0, 1fr); }
+.acclist { display: grid; gap: 3px; padding: 8px 10px 12px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.note.teto { margin: 0; padding: 7px 16px 7px 18px; border-bottom: 1px solid var(--line); }
+.accopt { display: grid; grid-template-columns: auto 76px minmax(0, 1fr) auto; align-items: center; gap: 10px; border: 1px solid transparent; background: none; border-radius: 10px; padding: 6px 8px; text-align: left; }
+.accopt:hover:not(:disabled) { background: var(--surface); border-color: var(--line); }
+.accopt .av { margin-left: 0; }
+.accopt b { font-size: 13px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.accopt em { font-style: normal; font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+.accopt em.cheia { color: var(--warn); }
+.accconf { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); font-size: 12.5px; }
+.note { margin: 4px 8px 0; font-size: 12px; color: var(--ink-3); }
+.note.warn { color: var(--warn); }
+.fam { display: flex; gap: 6px; overflow-x: auto; padding: 10px 18px; border-bottom: 1px solid var(--line); scrollbar-width: none; flex: none; }
+.fc { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: 99px; padding: 4px 11px; font-size: 12px; flex: none; max-width: 220px; }
+.fc span { overflow: hidden; text-overflow: ellipsis; }
+.fc:hover { border-color: var(--line-2); color: var(--ink); }
+.fc.on { color: var(--ink); border-color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); }
+.sd { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); flex: none; }
+.sd.run { background: var(--accent); }
+.sd.wait { background: var(--warn); }
+.sd.done { background: var(--ok); }
+.sd.queue { background: var(--ink-2); }
+
+/* bloco "PRs e progresso" e artefatos */
+.bloco { padding: 10px 18px 12px; border-bottom: 1px solid var(--line); }
+.bh { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: none; padding: 0; color: var(--ink); text-align: left; }
+.bh b { font-size: 13px; font-weight: 600; }
+.bh > span { font-size: 12px; color: var(--ink-3); }
+.bh .ic { margin-left: auto; color: var(--ink-3); transition: transform .15s; }
+.bh[aria-expanded='true'] .ic { transform: rotate(90deg); }
+.prog { display: flex; align-items: center; gap: 9px; margin-top: 8px; }
+.prog .pbar { flex: 1; height: 6px; border-radius: 3px; background: var(--surface-3); overflow: hidden; }
+.prog .pbar i { display: block; height: 100%; border-radius: 3px; background: var(--accent); transition: width .3s; }
+.prog.cheio .pbar i { background: var(--ok); }
+.prog small { font: 500 10.5px var(--f-mono); color: var(--ink-3); white-space: nowrap; }
+.etapas { list-style: none; margin: 9px 0 0; padding: 0; display: grid; gap: 4px; }
+.etapa { display: grid; grid-template-columns: 16px auto minmax(0, 1fr); gap: 7px; align-items: center; font-size: 12.5px; color: var(--ink-2); }
+.etapa .ic { color: var(--ink-3); }
+.etapa.feita { color: var(--ink); }
+.etapa.feita .ic { color: var(--ok); }
+.etapa small { font-size: 12px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A lista de PRs nunca passa de umas oito linhas: daí em diante ela rola dentro da própria caixa. */
+.prs { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; max-height: 204px; overflow-y: auto; }
+.prsum { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 10px; }
+.vertodos { margin-left: auto; font-size: 12px; white-space: nowrap; }
+.pr { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 7px; align-items: center; font-size: 12.5px; }
+.pr > .ic { color: var(--pr); }
+.pr a { color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr a .mono { color: var(--ink-3); margin-right: 6px; }
+.pr a small { color: var(--ink-3); margin-left: 7px; font: 11px var(--f-mono); }
+.sub { margin: 9px 0 0; font-size: 12px; color: var(--ink-3); }
+.pronto { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 3px 10px; border-radius: 99px; background: var(--ok-weak); color: var(--ok); border: 1px solid color-mix(in srgb, var(--ok) 40%, transparent); font-size: 12px; font-weight: 600; }
+.faltas { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 3px; font-size: 12.5px; color: var(--warn); }
+.faltas li { display: flex; gap: 6px; align-items: flex-start; }
+.faltas .ic { margin-top: 2px; }
+.wts { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 3px; font-size: 12px; color: var(--ink-3); }
+.wts li { display: flex; gap: 6px; align-items: center; min-width: 0; }
+.wts .mono { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Os artefatos ficam numa linha só, que rola de lado: com muitos, não tomam a altura do fio. */
+.arts { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-top: 8px; }
+.art { display: inline-flex; align-items: center; gap: 6px; flex: none; max-width: 240px; border: 1px solid var(--line); background: var(--surface-2); border-radius: 9px; padding: 4px 9px; font-size: 12.5px; color: var(--ink); }
+.art:hover { border-color: var(--accent); text-decoration: none; }
+.art span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.art .ic { color: var(--ink-3); }
+
+/* fio da conversa */
+.thread { flex: 1 1 0; min-height: 160px; overflow: auto; padding: 2px 18px 16px; }
+.origin { display: flex; align-items: center; gap: 8px; margin: 12px 0 4px; font-size: 12.5px; color: var(--ink-3); }
+.origin b { color: var(--ink-2); font-weight: 500; }
+.empty { margin: 14px 0; color: var(--ink-3); font-size: 13px; }
+.chap { margin-top: 10px; }
+.chh { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; text-align: left; border: 0; background: none; padding: 6px 0; color: var(--ink); }
+.cn { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 600 10.5px var(--f-mono); background: var(--surface-3); color: var(--ink-2); }
+.ct { min-width: 0; }
+.ct b { display: block; font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ct span { display: block; font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc { display: inline-flex; align-items: center; gap: 4px; font: 500 10.5px var(--f-mono); color: var(--ink-3); }
+.cc .ic { transition: transform .15s; }
+.chh[aria-expanded='true'] .cc .ic { transform: rotate(90deg); }
+.ev { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; }
+.rail { position: relative; display: flex; justify-content: center; }
+.rail::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--c); opacity: .5; }
+.rail i { position: relative; margin-top: 11px; width: 9px; height: 9px; border-radius: 50%; background: var(--surface); border: 2px solid var(--c); }
+.k-u .rail i { background: var(--c); }
+.k-x .rail::before { background: linear-gradient(var(--from) 50%, var(--c) 50%); opacity: .85; }
+.k-o .rail::before { background: repeating-linear-gradient(var(--c) 0 3px, transparent 3px 7px); }
+.k-o .rail i, .k-n .rail i, .k-c .rail i, .k-t .rail i, .k-grupo .rail i { display: none; }
+.body { padding: 5px 0 7px; min-width: 0; }
+.lab { display: block; font-size: 11.5px; font-weight: 500; color: var(--ink-3); }
+.body p { margin: 2px 0 0; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bub { display: inline-block; max-width: 100%; background: var(--surface-2); border: 1px solid var(--line); padding: 7px 11px; border-radius: 4px 12px 12px 12px; }
+.corte { color: var(--ink-3); font-style: italic; }
+.older { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--ink-3); }
+.body p.tool, .tool { display: flex; gap: 7px; align-items: flex-start; font: 12px/1.5 var(--f-mono); color: var(--ink-2); white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.tool .ic { margin-top: 2px; }
+.grupo { display: flex; gap: 7px; align-items: center; width: 100%; border: 0; background: none; padding: 0; text-align: left; font: 12px/1.5 var(--f-mono); color: var(--ink-2); }
+.grupo:hover { color: var(--ink); }
+.grupo .chev { margin-left: auto; color: var(--ink-3); transition: transform .15s; }
+.grupo[aria-expanded='true'] .chev { transform: rotate(90deg); }
+.acoesg { display: grid; gap: 2px; margin-top: 4px; padding-left: 20px; }
+.body p.nota, .nota { font-size: 12px; color: var(--ink-3); }
+.compact { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-3); }
+.compact::before, .compact::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.swap { display: flex; gap: 8px; align-items: flex-start; padding: 8px 11px; border-radius: 10px; background: var(--surface-2); font-size: 12.5px; color: var(--ink-2); }
+.swap .ic { margin-top: 1px; }
+
+/* rodapé de ações e fechar assunto */
+.acoes { border-top: 1px solid var(--line); padding: 10px 14px 12px; display: grid; gap: 7px; flex: none; }
+.acoes .cr { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.acoes small { font-size: 11.5px; color: var(--ink-3); }
+.fechar { flex: 1; min-height: 0; overflow: auto; padding: 14px 18px 16px; display: grid; gap: 12px; align-content: start; }
+.fechar h3 { margin: 0; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 7px; }
+.fechar h3 small { font-weight: 400; color: var(--ink-3); font-size: 12px; }
+.plano { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pitem { border: 1px solid var(--line); border-radius: 11px; background: var(--surface-2); padding: 8px 11px; display: grid; gap: 3px; font-size: 12.5px; min-width: 0; }
+.pitem.sai { border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
+.pitem .pl { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; min-width: 0; }
+.pitem .pl b { font-weight: 600; }
+.pitem .pl .mono { color: var(--ink-2); overflow-wrap: anywhere; }
+.pitem p { margin: 0; color: var(--ink-3); font-size: 12px; }
+.pitem code { font: 11.5px/1.45 var(--f-mono); color: var(--ink-2); overflow-wrap: anywhere; }
+.caixa { display: flex; gap: 8px; align-items: flex-start; padding: 8px 12px; border-radius: 10px; font-size: 12.5px; border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); background: var(--warn-weak); color: var(--warn); }
+.caixa .ic { margin-top: 2px; }
+.caixa.ruim { border-color: color-mix(in srgb, var(--bad) 40%, transparent); background: var(--bad-weak); color: var(--bad); }
+.caixa.neutra { border-color: var(--line); background: var(--surface-2); color: var(--ink-2); }
+.caixa > div { min-width: 0; overflow-wrap: anywhere; }
+
+/* ---------- aba Issues e PRs ---------- */
+.iv { position: absolute; inset: 0; overflow: auto; }
+.iw { max-width: 1100px; margin: 0 auto; padding-block: 26px 48px; }
+.ih { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.ih > div { flex: 1; min-width: 260px; }
+.ih h1 { margin: 0; font: 600 22px/1.2 var(--f-ui); letter-spacing: -.02em; }
+.ih p { margin: 5px 0 18px; color: var(--ink-3); font-size: 13px; }
+.ih .mono { color: var(--ink-3); }
+.tbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 24px 0 10px; }
+.legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 3px; }
+.tbar label { margin-left: auto; color: var(--ink-3); }
+.tbar select { background: var(--surface); border: 1px solid var(--line-2); border-radius: 9px; padding: 5px 9px; }
+.table { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.tr { display: grid; grid-template-columns: minmax(170px, 1.15fr) minmax(0, 2fr) minmax(0, 1.1fr) 120px; gap: 16px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--line); }
+.tr.hd { border-top: 0; padding-block: 9px; font-size: 10.5px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+.rn { display: grid; gap: 2px; min-width: 0; }
+.rnb { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 0; color: var(--ink); text-align: left; font: 500 13px var(--f-mono); min-width: 0; }
+.rnb span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rnb .ic { color: var(--ink-3); transition: transform .15s; }
+.rnb[aria-expanded='true'] .ic { transform: rotate(90deg); }
+.rn small { font-size: 11.5px; color: var(--ink-3); padding-left: 19px; }
+.bar { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.bar::before { content: attr(data-l); display: none; font-size: 11px; color: var(--ink-3); width: 40px; }
+.track { flex: 1; display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--surface-3); }
+.track i { height: 100%; }
+.track i + i { box-shadow: -1px 0 0 var(--surface); }
+.num { font: 500 12.5px var(--f-mono); min-width: 24px; text-align: right; font-variant-numeric: tabular-nums; }
+.old { display: grid; grid-template-columns: auto 1fr; gap: 1px 8px; align-items: baseline; font-size: 12px; }
+.old b { font: 500 13px var(--f-mono); text-align: right; }
+.old small { color: var(--ink-3); }
+.item { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); }
+.foot { margin-top: 14px; font-size: 12px; color: var(--ink-3); }
+.iw > .caixa { margin-bottom: 16px; }
+
+/* ---------- avisos ---------- */
+.toast { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 40; display: grid; gap: 8px; padding: 9px 10px 9px 14px; border-radius: 12px; background: var(--ink); color: var(--bg); font-size: 13px; box-shadow: var(--sh-lg); max-width: min(620px, calc(100% - 32px)); }
+/* "Quadro atualizado: recarregar": discreto, acima do lugar do aviso das ações, e nunca recarrega sozinho. */
+.qatual { position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 24px); padding: 6px 8px 6px 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); font-size: 12.5px; box-shadow: var(--sh-lg); }
+.qatual > span { min-width: 0; }
+.qatual b { color: var(--ink); font-weight: 600; }
+.toast .tl { display: flex; align-items: center; gap: 12px; }
+.toast .tl > span { min-width: 0; overflow-wrap: anywhere; }
+.toast .btn { background: transparent; color: var(--bg); border-color: color-mix(in srgb, var(--bg) 40%, transparent); }
+.toast .btn:hover:not(:disabled) { background: color-mix(in srgb, var(--bg) 12%, transparent); }
+.toast .ib { color: var(--bg); opacity: .7; width: 24px; height: 24px; }
+.toast .ib:hover:not(:disabled) { background: color-mix(in srgb, var(--bg) 14%, transparent); color: var(--bg); opacity: 1; }
+.toast.erro { background: var(--bad); color: #fff; }
+.toast.erro .btn, .toast.erro .ib { color: #fff; border-color: rgba(255, 255, 255, .45); }
+.toast details { font-size: 12px; }
+.toast summary { cursor: pointer; opacity: .8; }
+.toast ol { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 2px; max-height: 180px; overflow: auto; }
+.toast code { display: block; margin-top: 6px; font: 11.5px/1.45 var(--f-mono); overflow-wrap: anywhere; opacity: .92; }
+/* Comando para a pessoa copiar (máquina sem Terminal, ou a janela não abriu): à vista, selecionável inteiro, com o
+   botão ao lado. */
+.toast .cmd { display: flex; align-items: flex-start; gap: 8px; }
+.toast .cmd code { flex: 1; min-width: 0; margin-top: 0; padding: 7px 9px; border-radius: 8px; background: color-mix(in srgb, currentColor 12%, transparent); max-height: 132px; overflow: auto; user-select: all; -webkit-user-select: all; opacity: 1; }
+.toast .cmd .btn { flex: none; }
+.toast .cmdfalha { font-size: 12px; opacity: .9; }
+
+/* ---------- telas estreitas e movimento reduzido ---------- */
+@media (max-width: 760px) {
+  .panel { top: 0; right: 0; bottom: 0; left: 0; width: auto; border-radius: 0; border: 0; }
+  .react-flow__panel.react-flow__minimap, .hint { display: none; }
+  .tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 14px; }
+  .tr .rn, .tr .old { grid-column: 1 / -1; }
+  .tr.hd { display: none; }
+  .bar::before { display: block; }
+  .old { grid-template-columns: auto auto auto auto; justify-content: start; }
+  .item { grid-template-columns: auto minmax(0, 1fr) auto; }
+  }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ---------- conversa no cartão ---------- */
+.perm { border: 1px solid color-mix(in srgb, var(--warn) 42%, transparent); background: var(--warn-weak); border-radius: 12px; padding: 9px 11px; display: grid; gap: 7px; justify-items: start; }
+.perm.ok, .perm.no { background: none; border-color: var(--line); }
+.perm .pl { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--warn); }
+.perm.ok .pl { color: var(--ok); }
+.perm.no .pl { color: var(--ink-3); }
+.perm code { font: 12px/1.45 var(--f-mono); color: var(--ink); word-break: break-word; white-space: pre-wrap; }
+.perm .pa { display: flex; gap: 8px; }
+.perm pre.pcmd { margin: 0; width: 100%; max-height: 220px; overflow: auto; background: color-mix(in srgb, var(--ink) 5%, transparent); border-radius: 8px; padding: 7px 9px; }
+.perm pre.pcmd.inteiro { max-height: 50vh; }
+.perm .pcorte { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 600; color: var(--warn); }
+.perm .pcorte.ruim { color: var(--bad, var(--warn)); }
+.sess .leit { font-size: 12px; color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; }
+/* Filha no quadro: o rodapé diz a branch dela ou, na de leitura, "Só lê" e "Promover a escrever". */
+.child .nfoot { padding-top: 7px; gap: 8px; }
+.nfoot .nle { color: var(--ink-2); }
+.nprom { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; flex: none; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); border-radius: 7px; padding: 2px 7px; font-size: 11px; font-weight: 500; cursor: pointer; }
+.nprom:hover { border-color: var(--accent); color: var(--accent); }
+.nprom:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* "Promover a escrever" no painel: o botão e a confirmação com o que vai acontecer. */
+.promover { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 8px; padding: 10px 18px; border-bottom: 1px solid var(--line); flex: none; }
+.promover .note { margin: 0; }
+.promconf { justify-self: stretch; display: grid; gap: 8px; border: 1px solid var(--line-2); border-radius: 10px; padding: 10px 12px; background: var(--surface); font-size: 12.5px; color: var(--ink-2); }
+.promconf > b { color: var(--ink); font-size: 13px; }
+.promconf ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; }
+.promconf li.aviso { color: var(--warn); font-weight: 500; }
+.promconf code { font: 500 11.5px var(--f-mono); color: var(--ink); overflow-wrap: anywhere; }
+.promconf .row { display: flex; gap: 8px; flex-wrap: wrap; }
+/* Como o formulário de passagem: aberta, a confirmação precisa da altura inteira (com o aviso de que a situação mudou,
+   a subpasta ou o que sobrou de uma promoção interrompida), e quem cede é o fio, até sobrar uma faixa da conversa. */
+.panel:has(.promconf) .thread, .panel:has(.acclist) .thread { min-height: 64px; }
+.body p.nota.fim.ruim, .nota.fim.ruim { color: var(--bad); }
+.body p.tool.falhou, .tool.falhou { color: var(--bad); }
+.comp { border-top: 1px solid var(--line); padding: 10px 14px 4px; display: grid; gap: 7px; flex: none; }
+.comp textarea, .novo textarea, .novo input, .novo select, .sess input, .sess select, .passarform select { width: 100%; border: 1px solid var(--line-2); border-radius: 10px; padding: 8px 10px; color: var(--ink); background: var(--surface-2); font: inherit; font-size: 13px; }
+/* O campo começa com uma linha e cresce com o texto até 240 px (Compositor.tsx põe a altura); daí em diante, rola. */
+.comp textarea { min-height: 38px; max-height: 240px; resize: none; overflow-y: auto; }
+.comp .cr { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.comp .chk { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-2); }
+.comp .chk input { width: auto; }
+/* O microfone e, à direita dele, a pergunta ao lado, no canto do campo: fora do fluxo, não mudam a largura nem a
+   altura de nada. Ouvindo, o microfone vira um comprimido e cresce para a esquerda: o texto do campo abre espaço. Numa
+   janela estreita os dois voltam ao fluxo (leitura.css). */
+.comp { position: relative; }
+@media (min-width: 761px) {
+  .comp > .ao-lado-btn, .comp > .falar { position: absolute; top: 16px; right: 19px; }
+  .comp:has(> .ao-lado-btn) > .falar { right: 47px; }
+  .comp:has(> .falar) > textarea { padding-right: 38px; }
+  .comp:has(> .falar):has(> .ao-lado-btn) > textarea { padding-right: 66px; }
+  /* O clipe dos anexos, à esquerda dos dois: mais 28 px de cada lado da conta. Ouvindo, o comprimido do microfone
+     toma o lugar dele (as regras de quem ouve vêm depois e valem). */
+  .comp > .anexar-btn { position: absolute; top: 16px; right: 19px; }
+  .comp:is(:has(> .falar), :has(> .ao-lado-btn)) > .anexar-btn { right: 47px; }
+  .comp:has(> .falar):has(> .ao-lado-btn) > .anexar-btn { right: 75px; }
+  .comp:has(> .falar.ouvindo) > .anexar-btn { display: none; }
+  .comp:has(> .anexar-btn) > textarea { padding-right: 38px; }
+  .comp:has(> .anexar-btn):is(:has(> .falar), :has(> .ao-lado-btn)) > textarea { padding-right: 66px; }
+  .comp:has(> .anexar-btn):has(> .falar):has(> .ao-lado-btn) > textarea { padding-right: 94px; }
+  /* Com as fichas dos anexos acima do campo, os botões do canto continuam no canto do campo: presos à linha dele na
+     grade (a segunda), e não ao alto do compositor. */
+  .comp:has(> .anexos-comp) > :is(.anexar-btn, .falar, .ao-lado-btn) { grid-row: 2; top: 6px; }
+  .comp:has(> .falar.ouvindo) > textarea { padding-right: 132px; }
+  .comp:has(> .falar.ouvindo):has(> .ao-lado-btn) > textarea { padding-right: 160px; }
+}
+/* Anexos no chat. As fichas acima do campo: a miniatura ou o ícone, o nome, o tamanho e o X. */
+.anexos-comp, .anexos-fio { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+/* Cinco fichas (e as de erro) não tomam o fio: passando de três linhas, a lista rola por dentro. */
+.anexos-comp { max-height: 136px; overflow-y: auto; }
+.anexo-ficha { display: inline-flex; align-items: center; gap: 7px; min-width: 0; max-width: 100%; padding: 4px 6px 4px 8px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface-2); color: var(--ink-2); font-size: 12px; }
+.anexo-ficha > svg, .anexo-ficha a > svg { flex: none; }
+.anexo-ficha .anexo-mini { width: 30px; height: 30px; flex: none; object-fit: cover; border-radius: 6px; border: 1px solid var(--line-2); }
+.anexo-ficha .anexo-txt { display: grid; min-width: 0; line-height: 1.25; }
+.anexo-ficha .anexo-txt b { font-weight: 600; color: var(--ink); max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.anexo-ficha .anexo-txt small { color: var(--ink-3); font-size: 11px; }
+.anexo-ficha.erro { border-color: var(--bad); }
+.anexo-ficha.erro .anexo-txt small { color: var(--bad); max-width: 260px; }
+.anexo-ficha.enviando { border-style: dashed; }
+.anexo-ficha.simulado { border-style: dashed; }
+/* Arrastar arquivos para o painel: o painel inteiro vira a área de soltar, destacada. Não recebe o ponteiro. */
+.panel.soltando::after { content: attr(data-soltar); position: absolute; inset: 6px; z-index: 40; display: grid; place-items: center; padding: 24px; text-align: center; border: 2px dashed var(--accent); border-radius: 14px; background: color-mix(in srgb, color-mix(in srgb, var(--surface) 86%, var(--accent)) 88%, transparent); color: var(--ink); font-size: 14px; font-weight: 600; pointer-events: none; }
+.panel.soltando.soltando-nao::after { border-color: var(--line-2); background: color-mix(in srgb, var(--surface) 92%, var(--ink-3)); color: var(--ink-2); font-weight: 500; }
+/* Ouvindo, o campo ganha a borda vermelha (no compositor e no objetivo do Novo assunto). */
+.comp:has(> .falar.ouvindo) > textarea, .novo .obj:has(> .falar.ouvindo) > textarea { border-color: var(--bad); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad) 16%, transparent); }
+/* A pergunta ao lado: fora do fio, entre ele e o compositor, com a borda tracejada de "não é a conversa". As trocas
+   rolam dentro do próprio painel, para o fio continuar à vista. */
+.ao-lado { border-top: 1px dashed var(--accent); background: var(--surface-2); padding: 8px 14px 6px; display: flex; flex-direction: column; gap: 7px; flex: 0 1 auto; min-height: 0; }
+.ao-lado > * { flex: none; }
+.ao-lado-cab { display: flex; align-items: center; gap: 8px; font-size: 12.5px; min-width: 0; }
+.ao-lado-cab small { flex: 1; min-width: 0; color: var(--ink-3); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ao-lado-dica { flex: 1; min-width: 0; color: var(--ink-3); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ao-lado-cab .sp { display: none; }
+.ao-lado .cr .sp { flex: 0; }
+.ao-lado > .ao-lado-trocas { display: grid; align-content: start; gap: 8px; flex: 0 1 auto; min-height: 150px; max-height: 40vh; overflow: auto; }
+/* Com resposta à vista, quem cede é o fio (como na confirmação de promover), até sobrar uma faixa da conversa. */
+.panel:has(.ao-lado-trocas) .col-fio .thread { min-height: 64px; }
+.ao-lado textarea { width: 100%; border: 1px solid var(--line-2); border-radius: 10px; padding: 8px 10px; color: var(--ink); background: var(--surface); font: inherit; font-size: 13px; min-height: 36px; max-height: 120px; resize: none; }
+.ao-lado .cr { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bal-lado { border: 1px dashed var(--line-2); border-left: 3px solid var(--accent); border-radius: 10px; background: var(--surface); padding: 7px 10px; display: grid; gap: 5px; font-size: 13px; color: var(--ink); }
+.bal-lado.erro { border-left-color: var(--bad); }
+.bal-marca { font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+.bal-lado.erro .bal-marca { color: var(--bad); }
+.bal-perg { margin: 0; color: var(--ink-2); font-style: italic; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bal-esp, .bal-nota { margin: 0; color: var(--ink-3); font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bal-lado.erro .bal-nota { color: var(--bad); }
+.bal-resp { overflow-wrap: anywhere; }
+.bal-custo { color: var(--ink-3); font-size: 11px; }
+.sess { display: flex; align-items: end; gap: 8px; flex-wrap: wrap; padding: 4px 18px 10px; border-bottom: 1px solid var(--line); font-size: 11.5px; color: var(--ink-3); flex: none; }
+.sess label, .passarform label { display: grid; gap: 3px; flex: 1 1 110px; min-width: 0; }
+.sess input, .sess select, .passarform select { padding: 5px 8px; font-size: 12.5px; }
+.apv { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; color: var(--warn); }
+/* Conversa arquivada no app do Claude que está à vista (filtro "Arquivadas" ligado, ou ainda rodando). */
+.narq { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10.5px; font-weight: 500; line-height: 1.5; color: var(--ink-3); border: 1px solid var(--line-2); border-radius: 999px; padding: 0 7px; }
+.longe .node .narq { display: none; }
+/* O limite da conta no cartão: quando zera, na dica. */
+.nteto { flex: 0 1 auto; min-width: 0; white-space: nowrap; font: 500 10.5px/1.5 var(--f-ui); color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 55%, transparent); background: var(--warn-weak); border-radius: 999px; padding: 0 7px; }
+.longe .node .nteto { display: none; }
+.pend { display: flex; align-items: center; gap: 8px; width: calc(100% - 36px); margin: 8px 18px 0; padding: 7px 11px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--warn) 42%, transparent); background: var(--warn-weak); color: var(--warn); font-size: 12.5px; cursor: pointer; text-align: left; }
+.novo { top: 62px; left: 50%; transform: translateX(-50%); width: min(520px, calc(100% - 32px)); max-height: calc(100% - 90px); overflow: auto; display: grid; gap: 10px; padding: 16px; z-index: 32; }
+.novo h3 { margin: 0; font-size: 15px; }
+.novo label { display: grid; gap: 4px; font-size: 11.5px; color: var(--ink-3); }
+.novo textarea { resize: vertical; min-height: 64px; }
+/* O objetivo com o mesmo microfone do compositor, ao lado do campo. */
+.novo .obj { display: flex; gap: 6px; align-items: flex-start; }
+.novo .obj textarea { flex: 1; min-width: 0; }
+.novo .obj .falar { flex: none; margin-top: 4px; }
+.novo .contas { display: grid; gap: 2px; }
+.novo .accopt { width: 100%; text-align: left; cursor: pointer; }
+.novo .accopt[aria-pressed='true'] { background: var(--surface-2); border-color: var(--line-2); }
+.novo .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+/* Modelo, Esforço e Modo na mesma linha. Numa janela estreita os três não cabem com o nome inteiro: o modelo e o
+   esforço ficam lado a lado, e o modo, embaixo, na largura toda. */
+.novo .duas.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.novo .tres select { text-overflow: ellipsis; }
+@media (max-width: 520px) {
+  .novo .duas.tres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .novo .tres > :last-child { grid-column: 1 / -1; }
+}
+.novo .row { display: flex; gap: 8px; justify-content: flex-end; }
+.novo .note { margin: 0; }
+.node .plus { position: absolute; right: -12px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); display: grid; place-items: center; cursor: crosshair; visibility: hidden; z-index: 2; padding: 0; }
+/* Escondido não recebe foco nem é lido: com o foco no cartão, os dois aparecem e entram no Tab. Para trás, o
+   Shift+Tab que chega ao cartão segue para o último controle dele (quadro/teclado.ts). Fora do hover, do foco e do
+   cartão aberto, o leitor de tela não os vê (limitação aceita: "nova filha" e a cor estão também no painel). Com
+   opacity 0 eles ficariam no Tab e no leitor de tela, mas o zoom ficaria mais pesado. */
+.node:hover .plus, .node.sel .plus, .react-flow__node:focus-within .plus { visibility: visible; animation: surgir .12s; }
+@keyframes surgir { from { opacity: 0; } }
+
+/* ---------- cor do assunto, escolhida pela pessoa ---------- */
+/* A raiz ganha o fundo (--qbg) e as filhas, uma faixa no topo (--q). No cartão com cor, as linhas puxam para a
+   cor, o texto fraco sobe um tom e o aviso usa --warn-q: o contraste do texto continua bom (servidor/paleta.test.ts).
+   A sigla da conta fica sobre o mesmo fundo do cartão sem cor (opaco, feito com --surface): a cor do assunto não
+   se mistura com a da conta, e a sigla não perde contraste. */
+.node.cor { --line: color-mix(in srgb, var(--q) 34%, transparent); --line-2: color-mix(in srgb, var(--q) 62%, transparent); }
+.topic.cor { background: var(--qbg); --ink-3: var(--ink-2); --warn: var(--warn-q); --goal: color-mix(in srgb, var(--surface) 62%, transparent); }
+.topic.cor .av { background: color-mix(in srgb, var(--c) 15%, var(--surface)); }
+.child.cor::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--q); }
+.longe .child.cor::before { height: 14px; }
+.corbtn { flex: none; margin-left: auto; width: 22px; height: 22px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; visibility: hidden; }
+.corbtn i { width: 13px; height: 13px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line-2); background: conic-gradient(var(--q-vermelho), var(--q-laranja), var(--q-amarelo), var(--q-verde), var(--q-turquesa), var(--q-azul), var(--q-roxo), var(--q-rosa), var(--q-vermelho)); }
+.corbtn + .av { margin-left: 0; }
+.node:hover .corbtn, .node.sel .corbtn, .react-flow__node:focus-within .corbtn, .corbtn[aria-expanded='true'] { visibility: visible; animation: surgir .12s; }
+.longe .corbtn, .longe .npal { display: none; }
+.npal { position: absolute; top: 40px; right: 10px; z-index: 3; padding: 6px 7px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line-2); box-shadow: var(--sh); cursor: default; }
+.cores { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.amostra { width: 20px; height: 20px; flex: none; padding: 0; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--q) 70%, var(--ink)); background: var(--q); cursor: pointer; }
+.amostra.sem { border: 1px solid var(--ink-3); background: linear-gradient(to top right, transparent 46%, var(--ink-3) 46% 54%, transparent 54%) var(--surface); }
+.amostra[aria-checked='true'] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
+/* ---------- cor do grupo (a área do repositório), escolhida pela pessoa ---------- */
+/* O fundo é uma cor chapada: uma parte (--gq, de cada tema) do tom forte, sem gradiente, sombra nem desfoque (a
+   caixa é enorme, e há navegador que a pinta sem a placa de vídeo). As linhas pai e filha ficam por baixo dela e
+   continuam à vista. No rótulo o texto sobe para --ink: o contraste do nome e da contagem continua bom
+   (servidor/paleta.test.ts). */
+.region.cor { background: color-mix(in srgb, var(--q) var(--gq), transparent); border-color: color-mix(in srgb, var(--q) 70%, transparent); }
+.region.cor .rl { --ink-2: var(--ink); --ink-3: var(--ink); }
+.longe .region.cor { border-width: 5px; }
+/* O grupo não recebe ponteiro (o fundo arrasta o quadro): só o controle e a paleta recebem. O controle fica sempre à
+   vista (não há "passar o mouse" num grupo), não deixa o rótulo mais alto e some de longe, como o do cartão. */
+.rl .corbtn { visibility: visible; animation: none; margin: 0; width: 18px; height: 16px; pointer-events: auto; }
+.gpal { top: calc(17px + 9px * var(--kl, 1)); right: auto; transform-origin: 0 50%; transform: translateY(-50%) scale(var(--k, 1)); pointer-events: auto; }
+.gpal .cores { flex-wrap: nowrap; }
+.react-flow__minimap-node.mr.cor { fill-opacity: .45; }
+.chl { display: flex; align-items: center; gap: 4px; }
+.chl .chh { flex: 1; min-width: 0; }
+.chap > .tin { width: 100%; margin: 0 0 8px; }
+
+.panel .ph .crumb small { font-size: 11.5px; color: var(--ink-3); }
+.topdir .btn .pt { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+
+/* ---------- terminal do cartão: a troca "Fio | Terminal" e o claude interativo no lugar do fio ---------- */
+/* No cabeçalho do painel, ao lado do título: sem linha própria, para não tirar altura do fio nem dos formulários. */
+.vistas { display: inline-flex; gap: 2px; flex: none; margin-right: 2px; }
+.vistas button { display: inline-flex; align-items: center; gap: 5px; border: 1px solid transparent; background: none; color: var(--ink-3); border-radius: 8px; height: 30px; padding: 0 8px; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+/* Janela estreita: ficam só os ícones (o nome continua na dica e no leitor de tela). */
+@media (max-width: 520px) { .vistas button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+.vistas button:hover { color: var(--ink); background: var(--surface-2); }
+.vistas button.on { color: var(--ink); background: var(--surface-2); border-color: var(--line-2); }
+.vistas .vivo { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+/* Com o terminal à vista o painel alarga: um terminal de 60 colunas quebra as linhas do claude. */
+.panel.com-terminal { width: min(760px, calc(100% - 24px)); }
+.term { flex: 1 1 0; min-height: 200px; display: flex; flex-direction: column; background: #15171c; }
+.termbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 7px 14px; background: var(--surface); border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--ink-2); flex: none; }
+.termsim { margin: 0; padding: 5px 14px; font-size: 12px; font-weight: 500; color: var(--warn); background: var(--warn-weak); border-bottom: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); flex: none; }
+.termtela { flex: 1 1 0; min-height: 0; padding: 8px 4px 8px 10px; overflow: hidden; }
+.termtela .xterm { height: 100%; }
+.termvazio { flex: 1 1 0; overflow: auto; padding: 16px 18px; display: grid; gap: 10px; align-content: start; font-size: 13px; color: var(--ink-2); }
+.termvazio p { margin: 0; }
+.termvazio code { font-family: var(--mono, ui-monospace, monospace); font-size: 12px; }
+.termvazio .termsim { border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); border-radius: 10px; padding: 7px 10px; }
+.termvazio .cr { display: flex; gap: 8px; flex-wrap: wrap; }
+.comp textarea:disabled { opacity: .7; cursor: not-allowed; }
+
+/* ---------- o limite de erro da página (comum/LimiteDeErro.tsx) ---------- */
+.limite-de-erro { max-width: 520px; margin: 14vh auto 0; padding: 22px 24px; display: grid; gap: 10px; justify-items: start; background: var(--surface); border: 1px solid var(--line-2); border-radius: 14px; box-shadow: var(--sh); color: var(--ink); font-size: 14px; }
+.limite-de-erro p { margin: 0; color: var(--ink-2); }
+.limite-de-erro .limite-de-erro-m { font: 12px/1.4 var(--f-mono); color: var(--ink-3); overflow-wrap: anywhere; }

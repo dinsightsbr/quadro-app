@@ -1,0 +1,44 @@
+/* O esqueleto comum (comum/Esqueleto.tsx): blocos com a forma do conteúdo enquanto a primeira resposta não chega.
+   Cores só pelos tokens (os dois temas trocam os valores em tokens.css); o brilho passa devagar e para com
+   prefers-reduced-motion. Os blocos não levam texto: o leitor de tela ouve só o .esq-sr. */
+
+/* .esq não muda o layout de quem a usa; .esq-pilha é o das formas prontas. */
+.esq-pilha { display: grid; gap: 10px; align-content: start; }
+.esq-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* O osso: a superfície mais clara, com um brilho que atravessa da esquerda para a direita. */
+.esq-b {
+  display: block;
+  background-color: var(--surface-3);
+  background-image: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--line-2) 55%, transparent) 50%, transparent 100%);
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  background-position: 130% 0;
+  animation: esq-brilho 1.8s ease-in-out infinite;
+}
+@keyframes esq-brilho { to { background-position: -130% 0; } }
+
+.esq-linha { height: 10px; border-radius: 6px; width: 70%; max-width: 100%; }
+.esq-linha.alta { height: 14px; }
+.esq-ponto { flex: none; width: 8px; height: 8px; border-radius: 50%; }
+
+.esq-cartao { display: grid; gap: 10px; align-content: start; min-height: 96px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.esq-cab { display: flex; align-items: center; gap: 8px; }
+.esq-cab .esq-linha { flex: none; }
+
+.esq-item { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); }
+.esq-item .esq-texto { flex: 1; width: auto; max-width: 62%; }
+.esq-item .esq-fim { flex: none; width: 56px; margin-left: auto; }
+
+.esq-tabela { display: grid; border-top: 1px solid var(--line); }
+.esq-tr { display: grid; grid-template-columns: 2fr; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 16px; align-items: center; min-height: 36px; border-bottom: 1px solid var(--line); }
+
+
+/* Grade de cartões. */
+.esq-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; align-content: start; }
+/* O Mapa antes do primeiro cartão: a grade no palco inteiro, sem passar da borda nem pegar o ponteiro. */
+.esq-mapa { position: absolute; inset: 0; z-index: 2; padding: 24px; overflow: hidden; pointer-events: none; grid-template-columns: repeat(auto-fill, minmax(220px, 260px)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .esq-b { animation: none; background-image: none; }
+}

@@ -1,0 +1,89 @@
+/* Issues e PRs: cinco contadores grandes que filtram a lista, o filtro por repositório e uma linha por issue ou PR,
+   com o tipo, o repositório e o estado. A tabela por repositório e idade usa as classes gerais (em app.css: .tbar,
+   .table, .tr, .bar). */
+
+.iss .ih { margin-bottom: 14px; }
+.iss-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 10px; }
+.iss-kpi { --k: var(--accent); text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 16px; padding: 14px 16px 12px; box-shadow: var(--sh); cursor: pointer; display: flex; flex-direction: column; gap: 2px; position: relative; overflow: hidden; min-width: 0; font: inherit; color: var(--ink); }
+.iss-kpi:hover { border-color: var(--edge); }
+.iss-kpi:focus-visible { outline: 2px solid var(--k); outline-offset: 2px; }
+.iss-kpi[aria-pressed='true'] { border-color: var(--k); box-shadow: 0 0 0 1px var(--k), var(--sh); }
+.iss-kpi[aria-pressed='true']::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--k); }
+.iss-kn { font-size: 40px; font-weight: 700; letter-spacing: -.03em; line-height: 1; color: var(--k); font-variant-numeric: tabular-nums; }
+.iss-kt { font-size: 13.5px; font-weight: 600; margin-top: 6px; }
+.iss-kd { font-size: 12px; color: var(--ink-3); line-height: 1.35; }
+.iss-nota { margin: 0 0 14px; font-size: 11.5px; color: var(--ink-3); }
+
+.iss-barra { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 14px 0 10px; }
+.iss-barra > b { font-size: 14px; color: var(--ink); }
+.iss-sp { flex: 1; }
+.iss-repos { display: flex; gap: 6px; flex-wrap: wrap; }
+.iss-repos button { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 3px 10px; font: 500 12px var(--f-mono); color: var(--ink-2); cursor: pointer; }
+.iss-repos button[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.iss-lista { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; box-shadow: var(--sh); }
+.iss-linha { display: grid; grid-template-columns: 104px minmax(0, 1fr) 190px 130px; gap: 12px; align-items: center; padding: 9px 14px; border-top: 1px solid var(--line); }
+.iss-linha:first-child { border-top: 0; }
+.iss-linha:hover { background: var(--surface-2); }
+.iss-tipo { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--iss); white-space: nowrap; }
+.iss-tipo.pr { color: var(--pr); }
+.iss-tt { min-width: 0; display: grid; gap: 2px; }
+.iss-tt a { display: block; font-weight: 550; font-size: 13.5px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none; }
+.iss-tt a:hover { text-decoration: underline; }
+.iss-tt small { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--ink-3); flex-wrap: wrap; min-width: 0; }
+.iss-rot { padding: 0 6px; border: 1px solid var(--line); border-radius: 99px; font-size: 11px; color: var(--ink-2); }
+.iss-est { font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
+.iss-est.ok { color: var(--ok); }
+.iss-est.aviso { color: var(--warn); }
+.iss-est.ruim { color: var(--bad); }
+.iss-acts { display: flex; gap: 6px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
+.iss-vazio { margin: 0; padding: 14px; color: var(--ink-3); font-size: 13px; }
+.iss-mais { padding: 10px 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-3); display: flex; gap: 8px; align-items: center; }
+
+/* A primeira leitura (comum/Esqueleto.tsx): o bloco tem a altura do número grande, e a lista, a das linhas. */
+.iss-esq .iss-kpi { cursor: default; }
+.iss-esq .iss-kpi:hover { border-color: var(--line); }
+.iss-esq .iss-lista { margin-top: 48px; padding: 10px; }
+.iss-kn-esq { width: 56px; height: 34px; border-radius: 8px; margin-bottom: 4px; }
+.iss .ih p > .esq-linha { margin-top: 6px; }
+
+.iss-sec { margin-top: 16px; }
+.iss-sec > summary { cursor: pointer; list-style: none; display: grid; gap: 2px; padding: 8px 0; }
+.iss-sec > summary::-webkit-details-marker { display: none; }
+.iss-sec > summary b { font-size: 14px; color: var(--ink); }
+.iss-sec > summary b::before { content: '▸'; display: inline-block; width: 16px; color: var(--ink-3); transition: transform .12s; }
+.iss-sec[open] > summary b::before { transform: rotate(90deg); }
+.iss-sec > summary > span { padding-left: 16px; font-size: 12.5px; color: var(--ink-3); }
+.iss-sec .tbar { margin-top: 8px; }
+.iss-sec .rnb { cursor: pointer; }
+.iss-sec .rnb[aria-pressed='true'] span { text-decoration: underline; }
+
+@media (max-width: 1100px) {
+  .iss-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .iss-linha { grid-template-columns: 96px minmax(0, 1fr) 150px; }
+  .iss-acts { grid-column: 2 / -1; justify-content: flex-start; }
+}
+@media (max-width: 720px) {
+  .iss-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .iss-kpi { padding: 10px 12px; border-radius: 14px; }
+  .iss-kn { font-size: 30px; }
+  .iss-kn-esq { height: 26px; }
+  .iss-kd { display: none; }
+  .iss-sp { display: none; }
+  .iss-barra { align-items: flex-start; }
+  .iss-repos { flex-basis: 100%; }
+  .iss-linha { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 10px 12px; }
+  .iss-tipo { grid-column: 1; grid-row: 1; }
+  .iss-est { grid-column: 2; grid-row: 1; text-align: right; }
+  .iss-tt { grid-column: 1 / -1; }
+  .iss-tt a { white-space: normal; }
+  .iss-acts { grid-column: 1 / -1; }
+}
+
+/* O texto da issue no "Novo assunto": de outra pessoa, com cara de citação, e rolando por dentro quando é longo. */
+.issue-texto { margin: 0; border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--line)); border-radius: 10px; overflow: hidden; font-size: 12.5px; line-height: 1.45; }
+.issue-texto figcaption { padding: 8px 12px; background: var(--warn-weak); color: var(--ink-2); text-wrap: pretty; }
+.issue-texto figcaption b { color: var(--ink); }
+.issue-texto blockquote { margin: 0; padding: 10px 12px; max-height: 180px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-2); }
+.issue-texto blockquote:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.issue-texto strong { color: var(--ink); }

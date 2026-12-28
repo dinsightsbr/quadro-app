@@ -1,0 +1,23 @@
+# Acordar a conversa quando a espera termina.
+#
+# O Quadro manda à sessão UMA mensagem de texto fixo quando termina uma espera que você armou com um clique
+# ("Acordar quando terminar": o CI ou a revisão de um PR do assunto, a janela da conta, um horário). Ele não aprova
+# permissão, não responde pergunta, não troca de conta e não acorda sessão que não abriu.
+#
+# Sem este arquivo, ou com erro nele, o acordar fica DESLIGADO ("não sei" não vira "ligado").
+# QUADRO_REGRAS_ACORDAR troca o arquivo; QUADRO_REGRAS_ACORDAR=0 desliga nesta máquina.
+versao: 1
+
+# A chave geral. `desligado`: nada é armado, e o que já estava armado não acorda (fica à vista, parado).
+acordar: ligado
+
+# Quantas vezes por dia (no fuso desta máquina) o Quadro acorda o mesmo assunto. Passou disso, a espera que termina vira
+# "Precisa de você: o Quadro acordou N vezes hoje". De 1 a 24.
+teto_por_dia: 6
+
+# CI vermelho numa espera armada: o Quadro acorda a sessão para corrigir até este número de vezes seguidas no mesmo PR.
+# Depois, vira "Precisa de você". 0: o CI vermelho nunca acorda. De 0 a 5.
+correcoes_max: 2
+
+# O aviso no fio do push feito com o CI do commit anterior ainda rodando no mesmo PR ("junte os commits"). Só avisa.
+aviso_de_push: ligado

@@ -1,0 +1,508 @@
+/* A leitura do assunto: cabeçalho compacto, detalhes recolhidos, três tamanhos do painel, Markdown no fio, lista de
+   tarefas, pergunta pendente em botões, modelo e esforço e o botão de falar. */
+
+/* ---------- cabeçalho compacto ---------- */
+/* Repositório › título, estado, máquina, a conta em chip com a cor dela e "Detalhes"; os botões de vista e de tamanho à
+   direita. No painel largo, numa linha; no estreito, o título fica com a linha de cima inteira e as etiquetas vão embaixo.
+   O objetivo, a branch e a pasta ficam nos Detalhes. */
+.ph.cab { gap: 4px; min-height: 44px; padding-block: 6px; }
+/* O repositório e as etiquetas cedem antes do título (reticências, inteiro na dica); o que ainda sobrar é recortado aqui, e
+   nunca passa por baixo dos botões de ícone. */
+.cab-t { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px; overflow: clip; overflow-clip-margin: 3px; }
+.cab-t .crumb { flex: 1 1 auto; min-width: min(220px, 50%); }
+.cab-t .crumb > span { flex: 0 1000 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.cab-t .tin { flex: 1 1 auto; }
+.cab-t .crumb b { font-size: 14px; letter-spacing: -.005em; }
+.cab-meta { display: flex; align-items: center; gap: 5px; flex: 0 1 auto; min-width: 0; height: 20px; font-variant-numeric: tabular-nums; }
+.cab-st { flex: none; }
+.panel.t-painel .cab-st span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cab-m { display: inline-flex; align-items: center; gap: 5px; flex: none; height: 20px; border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 0 7px; font: 500 11.5px var(--f-ui); color: var(--ink-2); white-space: nowrap; }
+/* O que o assunto espera de fora ("CI do PR #12, há 8 min"), em azul neutro, e o CI que falhou, em vermelho. Com
+   reticências: o texto inteiro e o que destrava ficam na dica. No painel lateral, mais curtos. */
+.cab-m.cab-esp { display: block; max-width: 250px; line-height: 18px; color: var(--espera); border-color: color-mix(in srgb, var(--espera) 40%, var(--line)); background: var(--espera-weak); }
+.cab-m.cab-esp.dono { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 42%, var(--line)); background: var(--warn-weak); }
+.cab-m.cab-ci { display: block; max-width: 190px; line-height: 18px; overflow: hidden; text-overflow: ellipsis; color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); background: color-mix(in srgb, var(--bad) 9%, var(--surface)); text-decoration: none; }
+.cab-m.cab-ci:hover { background: color-mix(in srgb, var(--bad) 18%, var(--surface)); }
+.cab-m.cab-ci:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* No painel estreito (e na janela estreita) as pílulas não cabem na linha do título: a espera e o CI vão para uma tira
+   própria, embaixo do cabeçalho. Nos painéis largos a tira não existe e ficam as pílulas. */
+.cab-esperas { display: none; }
+.panel.t-painel .cab-meta .cab-esp, .panel.t-painel .cab-meta .cab-ci { display: none; }
+.panel.t-painel .cab-esperas { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 5px 16px; border-bottom: 1px solid var(--line); background: var(--surface); font-size: 12px; }
+.cab-esperas .esp { flex: 0 1 auto; }
+.cab-esperas .cab-ci-l { flex: none; color: var(--bad); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.cab-esperas .cab-ci-l:hover { text-decoration: underline; }
+.cab-esperas .cab-ci-l:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 3px; }
+@media (max-width: 760px) {
+  .panel .cab-meta .cab-esp, .panel .cab-meta .cab-ci { display: none; }
+  .panel .cab-esperas { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 5px 16px; border-bottom: 1px solid var(--line); background: var(--surface); font-size: 12px; }
+}
+.cab-maq, .cab-conta { flex: 0 1 auto; min-width: 24px; overflow: hidden; }
+.cab-maq.fora { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, transparent); background: color-mix(in srgb, var(--bad) 8%, var(--surface)); }
+.cab-conta { gap: 0; padding: 0 7px 0 2px; border-color: color-mix(in srgb, var(--c) 45%, var(--line-2)); background: color-mix(in srgb, var(--c) 7%, var(--surface)); cursor: pointer; transition-property: background-color, border-color; transition-duration: .15s; }
+.cab-conta:hover { background: color-mix(in srgb, var(--c) 14%, var(--surface)); }
+.cab-conta .av { margin: 0 3px 0 0; width: 16px; height: 16px; font-size: 7.5px; }
+.cab-conta em { font-style: normal; font-family: var(--f-mono); font-size: 11px; white-space: pre; }
+.cab-conta em.teto { color: var(--warn); }
+.cab-conta .cab-sep { color: var(--ink-3); }
+.cab-conta .cab-rot { font-family: var(--f-ui); color: var(--ink-3); }
+.cab-det { flex: none; display: inline-flex; align-items: center; gap: 3px; margin-left: 2px; font-size: 12px; white-space: nowrap; }
+.cab-det .chev { transform: rotate(90deg); transition: transform .15s; }
+.cab-det[aria-expanded='true'] .chev { transform: rotate(-90deg); }
+.ph.cab .ib[aria-pressed='true'] { color: var(--accent); }
+/* No painel estreito o título precisa do espaço: as abas Fio e Terminal ficam só com o ícone (o nome continua lido). */
+.panel.t-painel .ph.cab .vistas button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.panel.t-painel .ph.cab .vistas button { padding-inline: 7px; }
+.panel.t-painel .cab-t { min-width: 0; flex-direction: column; align-items: stretch; gap: 3px; }
+.panel.t-painel .cab-t .crumb { flex: none; min-width: 0; }
+/* No lateral, a conta fica "Pessoal · 4% · 98%" e
+   "Detalhes" só com a seta (o nome continua lido), para o título caber. O texto inteiro fica na dica de cada um. */
+.panel.t-painel .cab-conta .cab-rot, .panel.t-painel .cab-det .cab-det-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.panel.t-painel .cab-det { min-width: 26px; min-height: 26px; justify-content: center; margin-left: 0; }
+
+/* ---------- a alça de largura ---------- */
+/* Na borda esquerda, de cima a baixo: arrastar muda a largura do lateral e do largo, cada um com a sua, guardada no
+   navegador. Na tela cheia ela não existe; numa janela estreita o painel ocupa a tela, e ela some. */
+.panel > .alca { position: absolute; z-index: 5; top: 0; bottom: 0; left: 0; width: 7px; cursor: col-resize; touch-action: none; background: transparent; transition: background-color .15s; }
+.panel > .alca:hover, .panel > .alca:focus-visible { background: color-mix(in srgb, var(--accent) 30%, transparent); outline: none; }
+body.arrastando-alca { cursor: col-resize; user-select: none; }
+body.arrastando-alca .panel > .alca { background: color-mix(in srgb, var(--accent) 45%, transparent); }
+
+/* ---------- as ações do rodapé, numa linha ---------- */
+/* Criar algo a partir do assunto à esquerda e "Fechar" à direita. O terminal fica no cabeçalho: a aba, na sessão do
+   Quadro, ou o botão, na conversa aberta por fora. */
+.panel .acoes .cr { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; }
+.panel .acoes .ac-g { display: flex; flex-wrap: nowrap; align-items: center; gap: 5px; min-width: 0; }
+.panel .acoes .ac-g .btn.sm { padding-inline: 8px; gap: 5px; white-space: nowrap; }
+.panel .acoes .ac-fim { flex: none; margin-left: auto; }
+/* "Desligar do pai" (só nas filhas) não cabe por extenso no painel lateral: fica o ícone, com o nome lido e na dica. */
+@media (min-width: 761px) {
+  .panel.t-painel .acoes .ac-desligar span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* ---------- detalhes recolhidos ---------- */
+/* Abertos, os detalhes ficam com até 30% da altura: com mais, o fio e o compositor não cabiam e passavam por cima
+   das ações (a 900 px de altura, com a sessão viva). */
+.det { flex: 0 1 auto; min-height: 0; max-height: 30%; overflow-y: auto; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; }
+.det .goalbox { border-bottom: 1px solid var(--line); }
+.det .pinfo { flex: none; overflow: visible; border-bottom: 0; }
+/* Compactos: o objetivo no tamanho do texto, em até 3 linhas com "ver tudo"; uma linha com a branch, a pasta e as
+   mensagens, cortada com reticências (inteira na dica), o "Editar o título" e a cor numa bolinha; a conta numa
+   linha. */
+.det .goalbox { padding: 8px 14px 7px 18px; }
+.det .goalbox .gl { min-height: 22px; }
+.det .goalbox .gl .ib { margin-block: -4px; }
+.gtxt { margin: 2px 0 0; font-size: 13px; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.gtxt.inteiro { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
+.gver { font-size: 12px; margin-top: 1px; }
+.det .gvazio { margin: 4px 0 0; padding: 4px 10px; font: 13px/1.3 var(--f-ui); font-style: normal; }
+.det .goalbox textarea { margin: 6px 0; font: 13px/1.45 var(--f-ui); }
+.det .goalbox .row { margin-bottom: 4px; }
+.dlinha { display: flex; align-items: center; gap: 4px; min-width: 0; margin-top: 4px; height: 24px; font-size: 12px; color: var(--ink-3); }
+.dtexto { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dtexto > span + span { margin-left: 12px; }
+.dtexto .ic { vertical-align: -2px; margin-right: 4px; }
+.dtexto b { font-weight: 400; }
+.dcor { position: relative; flex: none; display: inline-flex; }
+.dcorbtn { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: none; display: grid; place-items: center; cursor: pointer; }
+.dcorbtn:hover { background: var(--surface-2); }
+.dcorbtn i { width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line-2); background: conic-gradient(var(--q-vermelho), var(--q-laranja), var(--q-amarelo), var(--q-verde), var(--q-turquesa), var(--q-azul), var(--q-roxo), var(--q-rosa), var(--q-vermelho)); }
+.dcorbtn.com i { background: var(--q); box-shadow: 0 0 0 1px color-mix(in srgb, var(--q) 70%, var(--ink)); }
+/* A paleta abre à esquerda da bolinha, na mesma linha: não sai da caixa dos Detalhes (que rola por dentro). */
+.dpal { top: 50%; right: calc(100% + 4px); transform: translateY(-50%); z-index: 8; }
+.dpal .cores { flex-wrap: nowrap; }
+.det .accrow { gap: 8px; padding: 5px 14px 5px 18px; }
+.det .accrow .av.lg { width: 24px; height: 24px; font-size: 9.5px; }
+.det .accx { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 10px; }
+.det .accrow > .btn { flex: none; }
+.det .sess { align-items: center; gap: 6px; padding: 5px 14px 5px 18px; }
+/* Os selects do "Passar" com a letra dos botões da barra da sessão. */
+.det .passarform select { padding: 3px 6px; font-size: 12px; }
+
+/* ---------- topo: o que espera a pessoa ---------- */
+.topo { flex: none; display: grid; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.need { margin: 8px 18px 0; padding: 9px 12px 10px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent); background: var(--warn-weak); display: grid; gap: 8px; }
+.need p { margin: 0; display: flex; gap: 7px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: var(--ink); }
+.need p .ic { flex: none; margin-top: 3px; color: var(--warn); }
+.need-q { display: grid; gap: 7px; }
+.need-b { display: flex; flex-wrap: wrap; gap: 6px; }
+.need-b .btn { white-space: normal; text-align: left; max-width: 100%; }
+.need-b .btn.on { box-shadow: inset 0 0 0 2px var(--accent); }
+.need-padrao { font-size: 10.5px; opacity: .75; margin-left: 4px; text-transform: uppercase; letter-spacing: .04em; }
+.need-porque { font-size: 12px; line-height: 1.4; color: var(--ink-2); padding-left: 20px; overflow-wrap: anywhere; }
+
+/* ---------- corpo: fio e coluna ao lado ---------- */
+/* O fio e o compositor têm pelo menos 320 px: quem cede são os detalhes (que rolam por dentro). Sem esse piso, com
+   os detalhes abertos numa janela de 900 px, o compositor passava por cima das ações. */
+.corpo { flex: 1 1 0; min-height: min(320px, 50vh); display: flex; }
+.col-fio .thread { min-height: 120px; }
+/* Com um formulário aberto nos detalhes ("Passar", "Promover" e a lista de "Continuar em outra conta", com a
+   confirmação), ele precisa ficar inteiro à vista: os detalhes voltam a ter até 55% e o fio cede (o piso dele, de 64
+   px, fica em maquinas.css e app.css). Com menos, a lista de contas abria abaixo da parte à vista e o clique caía no
+   fio. */
+.panel:has(.passarform) .det, .panel:has(.promconf) .det, .panel:has(.acclist) .det { max-height: 55%; }
+.panel:has(.passarform) .corpo, .panel:has(.promconf) .corpo, .panel:has(.acclist) .corpo { min-height: 0; }
+.col-fio { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.lateral { flex: none; width: 300px; min-height: 0; overflow-y: auto; border-left: 1px solid var(--line); background: var(--surface); }
+.lateral .bloco:last-child { border-bottom: 0; }
+
+/* Os três tamanhos. O lateral é o de sempre (.panel). */
+.panel.t-largo { width: min(1000px, calc(100% - 24px)); }
+.panel.t-largo.com-terminal { width: min(1000px, calc(100% - 24px)); }
+.panel.t-cheio { top: 0; right: 0; bottom: 0; left: 0; width: auto; border-radius: 0; border: 0; z-index: 30; animation: none; }
+.panel.t-cheio .lateral { width: 340px; }
+.panel.t-cheio .thread > * { max-width: 920px; margin-inline: auto; }
+.panel.t-cheio .comp, .panel.t-cheio .need { width: auto; }
+/* A largura da alça vale sobre a de sempre e sobre a do terminal (a escolha é da pessoa); fora da janela estreita. */
+@media (min-width: 761px) {
+  .panel.com-largura:not(.t-cheio) { width: min(var(--larg), calc(100% - 24px)); }
+}
+/* O "Mais" do rodapé só existe numa janela estreita (abaixo). */
+.acoes .ac-mais { display: none; }
+@media (max-width: 760px) {
+  /* O cabeçalho numa janela estreita também numa linha: o painel já ocupa a tela, então o largo e a tela cheia saem;
+     a conta fica só com a sigla e a janela de 5 h, "Detalhes" só com a seta (o nome continua lido) e o estado só com
+     o ponto. O texto inteiro de cada um fica na dica. */
+  .ph.cab { padding-left: 12px; }
+  .ph.cab .cab-largo, .ph.cab .cab-cheio { display: none; }
+  .cab-t { flex-direction: column; align-items: stretch; gap: 3px; }
+  .cab-t .crumb { flex: none; min-width: 0; }
+  .cab-meta { gap: 4px; }
+  .cab-st span, .cab-conta .cab-sem, .cab-conta .cab-rot, .cab-det .cab-det-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .cab-det { min-width: 28px; min-height: 28px; justify-content: center; margin-left: 0; }
+  .panel > .alca { display: none; }
+  .corpo { flex-direction: column; }
+  /* O rodapé numa janela estreita (390 px): o fio com o compositor nunca fica menor do que o piso do fio mais o
+     compositor inteiro, e quem cede são os detalhes, que rolam por dentro. Sem isso, com um formulário aberto nos
+     detalhes, o compositor passava por baixo das ações. */
+  .col-fio, .panel:has(.passarform) .corpo, .panel:has(.promconf) .corpo, .panel:has(.acclist) .corpo { min-height: auto; }
+  /* O compositor: o campo e o "Enviar" na primeira linha; o estado, o modelo e o microfone na de baixo. A ordem no
+     DOM (e no Tab) é a de sempre: só a ordem na tela muda, e o espaçador da linha vira a quebra. */
+  .comp { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; row-gap: 0; }
+  .comp > textarea { flex: 1 1 0; min-width: 0; }
+  .comp .cr { display: contents; }
+  /* Embaixo, o estado (só a bolinha) com o modelo, o esforço e o modo numa linha, dividindo a largura; e o microfone, a
+     pergunta ao lado e o "Interromper" na seguinte (a quebra é o `::after`, para os três seletores nunca dividirem a
+     linha com os botões). */
+  .comp .cr > *, .comp .modesf select { order: 3; margin-top: 6px; }
+  .comp .cr > .modesf { display: contents; }
+  .comp .cr .modesf .sel select { flex: 1 1 0; max-width: none; }
+  .comp:not(.filha)::after { content: ''; order: 4; flex: 0 0 100%; height: 0; }
+  .comp .cr > .ib, .comp .cr > .btn { order: 5; }
+  .comp .cr > .sp { order: 2; flex: 0 0 100%; height: 0; margin: 0; }
+  /* "Rascunho guardado": uma linha de altura zero logo abaixo do campo, com a marca por cima da borda dele. */
+  .comp > .rasc { position: relative; order: 2; flex: 0 0 100%; height: 0; left: 0; bottom: auto; }
+  .comp > .rasc > span { position: absolute; left: 10px; top: -7px; }
+  .comp .cr > .btn.pri { order: 1; align-self: stretch; margin-top: 0; }
+  /* O motivo do "Precisa de você" não cabe no painel estreito sem empurrar o compositor para baixo das ações: aqui
+     ele some (o estado ao lado do campo continua dizendo "Precisa de você", e o cartão mostra o motivo). */
+  .comp > .comp-precisa { display: none; }
+  /* Com um formulário aberto nos detalhes, ele precisa ficar inteiro à vista (também a 360 × 780): o fio pode sumir,
+     e o compositor fica só com o campo e o "Enviar". O estado continua no cabeçalho; o modelo, o microfone e o
+     "Interromper" voltam quando o formulário fecha. */
+  .panel:has(.passarform) .col-fio .thread, .panel:has(.promconf) .col-fio .thread, .panel:has(.acclist) .col-fio .thread { min-height: 0; }
+  .panel:has(.passarform) .comp:not(.filha) .cr > :not(.pri),
+  .panel:has(.promconf) .comp:not(.filha) .cr > :not(.pri),
+  .panel:has(.acclist) .comp:not(.filha) .cr > :not(.pri),
+  .panel:has(.passarform) .comp > :is(.ao-lado-btn, .falar, .falar-dica, .anexar-btn, .anexos-comp),
+  .panel:has(.promconf) .comp > :is(.ao-lado-btn, .falar, .falar-dica, .anexar-btn, .anexos-comp),
+  .panel:has(.acclist) .comp > :is(.ao-lado-btn, .falar, .falar-dica, .anexar-btn, .anexos-comp),
+  .panel:has(.passarform) .comp > .comp-precisa,
+  .panel:has(.promconf) .comp > .comp-precisa,
+  .panel:has(.acclist) .comp > .comp-precisa { display: none; }
+  /* Estreito, as ações não cabem numa linha: o grupo "A partir deste assunto" abre pelo "Mais", por cima do fio e do
+     campo (um menu, que não toma altura do painel: numa janela de 740 px, aberto no fluxo, ele empurrava os últimos
+     botões para fora), e o "Fechar" continua à direita. */
+  .acoes { position: relative; }
+  .acoes .ac-mais { display: inline-flex; }
+  .acoes .ac-mais .ic { transform: rotate(90deg); }
+  .acoes.mais-aberto .ac-mais .ic { transform: rotate(-90deg); }
+  .panel .acoes .ac-partir { display: none; }
+  .panel .acoes.mais-aberto > .cr > .ac-partir {
+    display: flex; flex-wrap: wrap; position: absolute; z-index: 3; left: 10px; right: 10px; top: 4px; transform: translateY(-100%); gap: 6px;
+    padding: 8px; border: 1px solid var(--line-2); border-radius: 12px;
+    background: var(--surface); box-shadow: var(--sh-lg);
+  }
+  /* Alvos de toque de 44 px no rodapé. */
+  .comp .btn.sm, .acoes .btn.sm, .comp .modesf select { min-height: 44px; }
+  /* O "Interromper" só com o ícone também tem 44 px de largura. */
+  .comp .cr > .interromper { min-width: 44px; justify-content: center; }
+  .comp .ib.sm { width: 44px; height: 44px; }
+  .comp .falar.ouvindo { width: auto; min-width: 44px; }
+  .comp > textarea { min-height: 44px; }
+  /* Estreito, o microfone e a pergunta ao lado ficam no fluxo, na linha de baixo (a de cima é do campo e do "Enviar");
+     a dica de quem ouve, logo abaixo do campo. */
+  .comp > .ao-lado-btn, .comp > .falar, .comp > .anexar-btn { order: 5; margin-top: 6px; }
+  /* As fichas dos anexos ocupam a linha inteira, acima do campo e do "Enviar". */
+  .comp > .anexos-comp { flex: 0 0 100%; margin-bottom: 6px; }
+  .comp > .falar-dica { order: 2; flex: 0 0 100%; margin-top: 6px; }
+  .lateral { width: auto; max-height: 35%; border-left: 0; border-top: 1px solid var(--line); }
+  .panel.t-cheio .lateral { width: auto; }
+}
+
+/* ---------- lista de tarefas ---------- */
+.tf { list-style: none; margin: 6px 0 2px; padding: 0; display: grid; gap: 4px; }
+.tf li { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; line-height: 1.4; color: var(--ink-2); }
+.tf li > i { flex: none; width: 14px; height: 14px; margin-top: 1px; border-radius: 4px; border: 1.5px solid var(--line-2); display: grid; place-items: center; }
+.tf li.f { color: var(--ink-3); }
+.tf li.f > span { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--ink-3) 60%, transparent); }
+.tf li.f > i { background: var(--ok); border-color: var(--ok); color: var(--bg); }
+.tf li.a { color: var(--ink); font-weight: 500; }
+.tf li.a > i { border-color: var(--accent); box-shadow: inset 0 0 0 3px var(--surface), inset 0 0 0 7px var(--accent); }
+.lt .bh b { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ---------- Markdown no fio ---------- */
+.body .md { margin-top: 2px; line-height: 1.55; overflow-wrap: anywhere; }
+.body .md > :first-child { margin-top: 0; }
+.body .md p { white-space: normal; margin: 0 0 8px; }
+.body .md > p:last-child { margin-bottom: 0; }
+.md .md-h { margin: 12px 0 6px; line-height: 1.3; color: var(--ink); }
+.md h3.md-h { font-size: 15px; font-weight: 650; }
+.md h4.md-h { font-size: 13.5px; font-weight: 650; }
+.md h5.md-h, .md h6.md-h { font-size: 12.5px; font-weight: 650; color: var(--ink-2); }
+.md ul, .md ol { margin: 4px 0 8px; padding-left: 20px; }
+.md li { margin: 2px 0; }
+.md li > p { margin: 0; }
+.md li.md-caixa { list-style: none; margin-left: -18px; display: flex; gap: 6px; align-items: flex-start; }
+.md li.md-caixa input { margin-top: 4px; flex: none; }
+.md li.md-caixa.feita > p { color: var(--ink-3); text-decoration: line-through; }
+.md code { font-family: var(--f-mono); font-size: .9em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 0 4px; }
+.md a { color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); text-underline-offset: 2px; }
+.md blockquote { margin: 6px 0 8px; padding: 2px 0 2px 12px; border-left: 3px solid var(--line-2); color: var(--ink-2); }
+.md hr { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
+.md-codigo { position: relative; margin: 6px 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+.md-codigo pre { margin: 0; padding: 9px 12px; overflow-x: auto; font: 12px/1.55 var(--f-mono); white-space: pre; }
+.md-codigo pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+.md-lang { position: absolute; top: 4px; right: 8px; font: 10.5px var(--f-mono); color: var(--ink-3); }
+.tk-k { color: var(--pr); }
+.tk-s { color: var(--ok); }
+.tk-n { color: var(--warn); }
+.tk-c { color: var(--ink-3); font-style: italic; }
+.md-tabela { margin: 6px 0 10px; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+.md-tabela table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+.md-tabela th, .md-tabela td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.md-tabela th { background: var(--surface-2); font-weight: 600; color: var(--ink-2); }
+.md-tabela tr:last-child td { border-bottom: 0; }
+.md .corte { color: var(--ink-3); font-size: 12px; }
+.perg-fio { list-style: none; margin: 4px 0 0 19px; padding: 0; display: grid; gap: 3px; font-size: 12.5px; }
+.perg-fio li { display: grid; gap: 1px; }
+.perg-fio span { color: var(--ink-3); font-size: 12px; }
+
+/* ---------- o fio do painel do assunto ---------- */
+/* Texto, Markdown e balões em 13 px. As mensagens da pessoa vão à direita, na cor de destaque e com o raio
+   espelhado; as do Claude continuam à esquerda (e o pedido automático do SDK, que não é a pessoa falando, também).
+   Só no painel do assunto (`.col-fio`). */
+.col-fio .thread { font-size: 13px; line-height: 1.5; }
+.col-fio .thread .md, .col-fio .thread .md p, .col-fio .thread .md li, .col-fio .thread .bub { font-size: 13px; }
+.col-fio .thread .ev.k-u:not(.k-auto) .body { display: flex; flex-direction: column; align-items: flex-end; }
+.col-fio .thread .ev.k-u:not(.k-auto) .bub { max-width: 86%; background: color-mix(in srgb, var(--accent) 13%, var(--surface)); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); border-radius: 12px 4px 12px 12px; }
+.col-fio .thread .ev.k-u:not(.k-auto) .lab { color: var(--accent); font-weight: 600; }
+/* Comandos menores: chamadas de ferramenta, grupos, notas e blocos de código em 11,5 px, mais juntos. */
+.col-fio .thread .tool, .col-fio .thread .grupo, .col-fio .thread .nota { font-size: 11.5px; }
+.col-fio .thread .md-codigo pre { font-size: 11.5px; line-height: 1.45; }
+.col-fio .thread :is(.ev.k-t, .ev.k-grupo, .ev.k-r, .ev.k-p:has(.uma-linha)) { margin-block: -3px; }
+/* O pedido de permissão já decidido numa linha: o comando (cortado com reticências; inteiro na dica e ao abrir) e, à
+   direita, quem decidiu. O pedido pendente continua inteiro: a pessoa aprova o que lê. */
+.perm.uma-linha { display: flex; align-items: center; gap: 8px; padding: 3px 8px; border-radius: 8px; }
+.perm.uma-linha .pl { order: 2; flex: none; margin-left: auto; font-size: 11px; white-space: nowrap; }
+.perm.uma-linha .pver { flex: 1 1 auto; min-width: 0; border: 0; background: none; padding: 0; text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.perm.uma-linha .pver code { font: 11.5px/1.5 var(--f-mono); white-space: nowrap; word-break: normal; }
+.perm.uma-linha .pver:hover code { text-decoration: underline; }
+.perm .pl .lnk { margin-left: 4px; font-size: 11.5px; font-weight: 500; }
+
+/* ---------- "Ir para o fim" e "Sua última mensagem": o canto de baixo do fio ---------- */
+/* A faixa gruda na borda de baixo da área visível (sticky) e não ocupa altura: os botões ficam por cima do fim do fio,
+   à direita, e só eles recebem o ponteiro. Sem sombra grande nem animação: são discretos. */
+.fio-ir { position: sticky; bottom: 2px; z-index: 3; height: 0; display: flex; justify-content: flex-end; align-items: flex-end; gap: 6px; pointer-events: none; }
+.fio-ir-b { pointer-events: auto; flex: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); color: var(--ink-2); padding: 3px 10px; font: 500 11.5px/1.4 var(--f-ui, inherit); white-space: nowrap; box-shadow: var(--sh); cursor: pointer; }
+.fio-ir-b:hover, .fio-ir-b:focus-visible { color: var(--ink); border-color: var(--ink-3); }
+.fio-ir-b b { min-width: 16px; padding: 0 4px; border-radius: 999px; background: var(--accent); color: var(--surface); font: 600 10.5px/16px var(--f-mono); text-align: center; }
+@media (max-width: 760px) {
+  /* Na janela estreita (o toque), o alvo tem 44 px. */
+  .fio-ir-b { min-height: 44px; padding-inline: 14px; font-size: 12.5px; }
+}
+
+/* ---------- blocos de código com "Copiar" e "Rodar no terminal" ---------- */
+/* Só onde as ações existem (as mensagens do Claude no fio): os botões ficam no canto de cima do bloco, o nome da linguagem
+   passa para a esquerda e o código começa abaixo deles. */
+.md-codigo.com-acoes pre { padding-top: 30px; }
+.md-codigo.com-acoes .md-lang { right: auto; left: 12px; top: 8px; }
+.md-acoes { position: absolute; top: 5px; right: 6px; display: flex; gap: 4px; }
+.md-acoes button { border: 1px solid var(--line-2); border-radius: 6px; background: var(--surface); color: var(--ink-2); padding: 2px 7px; font: 500 11px/1.5 var(--f-ui, inherit); white-space: nowrap; cursor: pointer; }
+.md-acoes button:hover:not(:disabled), .md-acoes button:focus-visible { color: var(--ink); border-color: var(--ink-3); }
+.md-acoes .md-rodar, .md-acoes .md-rodar:hover:not(:disabled), .md-acoes .md-rodar:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.md-acoes .md-rodar.foi, .md-acoes .md-rodar.foi:hover:not(:disabled), .md-acoes .md-rodar.foi:focus-visible { background: var(--ok); border-color: var(--ok); }
+.md-acoes button:disabled, .md-acoes .md-rodar:disabled { background: var(--surface-2); border-color: var(--line-2); color: var(--ink-3); cursor: not-allowed; }
+@media (max-width: 760px) {
+  /* Na janela estreita (o toque), o alvo tem 44 px. */
+  .md-codigo.com-acoes pre { padding-top: 56px; }
+  .md-acoes button { min-height: 44px; padding-inline: 12px; font-size: 12.5px; }
+}
+
+/* ---------- o terminal de comandos: a gaveta embaixo do fio ("Rodar no terminal") ---------- */
+/* Um shell da pessoa na pasta do assunto. Fica entre o fio e o campo de mensagem, que continua valendo; a tela do
+   terminal tem altura fixa (o fio fica com o resto). As classes .termbar, .termsim e .termtela são as do terminal do
+   cartão. */
+.cmdt { flex: none; min-height: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); background: #15171c; }
+.cmdt .termtela { flex: none; height: clamp(120px, 22vh, 220px); }
+.cmdt-cmd { margin: 0; padding: 6px 14px; max-height: 84px; overflow: auto; background: var(--surface-2); border-bottom: 1px solid var(--line); font: 11.5px/1.45 var(--f-mono); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.cmdt-cmd code { background: none; border: 0; padding: 0; font: inherit; }
+.cmdt-msg { margin: 0; padding: 5px 14px; font-size: 12px; font-weight: 500; color: var(--warn); background: var(--warn-weak); border-bottom: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); }
+/* Com a gaveta aberta o fio pode encolher mais: a altura que sobra é dele. */
+.panel:has(.cmdt) .col-fio .thread { min-height: 64px; }
+/* Os terminais de comandos em abas: no painel lateral, a gaveta embaixo do fio; no painel largo e na tela cheia, uma
+   coluna ao lado do fio, com a alça de largura na borda esquerda. */
+.cmdts { position: relative; flex: none; min-height: 0; min-width: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); background: #15171c; }
+.cmdts > .cmdt { border-top: 0; }
+.cmdts.de-lado { flex: 0 1 var(--term-larg, 460px); width: var(--term-larg, 460px); max-width: 62%; min-width: 240px; border-top: 0; border-left: 1px solid var(--line); }
+.cmdts.de-lado > .cmdt { flex: 1 1 0; }
+.cmdts.de-lado > .cmdt .termtela { flex: 1 1 0; height: auto; }
+.alca-term { position: absolute; z-index: 4; top: 0; bottom: 0; left: -4px; width: 8px; cursor: col-resize; touch-action: none; background: transparent; transition: background-color .15s; }
+.alca-term:hover, .alca-term:focus-visible, body.arrastando-alca .alca-term { background: color-mix(in srgb, var(--accent) 35%, transparent); outline: none; }
+.cmdts-abas { display: flex; align-items: center; gap: 4px; min-width: 0; padding: 4px 8px 0; background: var(--surface); border-bottom: 1px solid var(--line); flex: none; }
+.cmdts-abas > [role="tablist"] { display: flex; align-items: flex-end; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.cmdts-aba { display: inline-flex; align-items: center; flex: none; border: 1px solid transparent; border-bottom: 0; border-radius: 8px 8px 0 0; color: var(--ink-3); }
+.cmdts-aba.on { background: #15171c; border-color: var(--line); color: #e8eaf0; }
+.cmdts-aba > [role="tab"] { display: inline-flex; align-items: center; gap: 5px; padding: 4px 4px 5px 9px; border: 0; background: none; color: inherit; font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.cmdts-x, .cmdts-mais { display: inline-grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 6px; background: none; color: inherit; cursor: pointer; flex: none; }
+.cmdts-mais { color: var(--ink-2); margin-bottom: 2px; }
+.cmdts-x:hover:not(:disabled), .cmdts-mais:hover:not(:disabled) { background: color-mix(in srgb, currentColor 16%, transparent); }
+.cmdts-x:disabled, .cmdts-mais:disabled { opacity: .45; cursor: not-allowed; }
+.cmdts-conf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 12px; font-size: 12px; color: var(--ink); background: var(--warn-weak); border-bottom: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); flex: none; }
+.cmdts-conf > span { flex: 1 1 200px; min-width: 0; }
+/* O botão "Terminal" do rodapé: no painel lateral fica o ícone (com o nome lido e na dica) e o número dos abertos. */
+.panel .acoes .ac-term[aria-pressed="true"] { border-color: color-mix(in srgb, var(--accent) 55%, var(--line-2)); color: var(--ink); }
+.panel .acoes .ac-term .ac-n { font-weight: 600; font-size: 11px; padding: 0 5px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--ink); }
+.panel .acoes .ac-term { align-self: stretch; }
+@media (min-width: 761px) {
+  .panel.t-painel .acoes .ac-term span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* No painel lateral a linha das ações não tem folga: o número dos abertos vai no canto do botão, sem tomar largura, e
+     na filha (que tem também o "Desligar do pai") os botões ficam com menos margem por dentro. */
+  .panel.t-painel .acoes .ac-term { position: relative; }
+  .panel.t-painel .acoes .ac-term .ac-n { position: absolute; top: -6px; right: -5px; min-width: 15px; padding: 0 4px; line-height: 15px; text-align: center; background: var(--accent); color: var(--surface); }
+  .panel.t-painel .acoes:has(.ac-desligar) .ac-g .btn.sm { padding-inline: 5px; }
+  /* No painel largo, com os terminais ao lado, a coluna de tarefas e PRs cede o lugar (na tela cheia cabem as três). */
+  .panel.t-largo .corpo:has(> .cmdts.de-lado) > .lateral { display: none; }
+}
+@media (max-width: 760px) {
+  .cmdts.de-lado { flex: none; width: auto; max-width: none; border-left: 0; border-top: 1px solid var(--line); }
+  .cmdts.de-lado > .cmdt .termtela { flex: none; height: clamp(120px, 22vh, 220px); }
+  .alca-term { display: none; }
+  .cmdts-x, .cmdts-mais { width: 44px; height: 44px; }
+  .cmdts-aba > [role="tab"] { min-height: 44px; }
+}
+
+/* ---------- compositor: modelo, esforço, modo e falar ---------- */
+/* A linha de baixo do campo: o estado, os três seletores e os botões, sempre numa linha só (a altura do compositor
+   não muda quando o turno começa e o "Interromper" aparece). Quem cede quando falta largura são os seletores: o
+   texto corta com reticências, e o nome inteiro fica na lista e na dica. O que não cabe some pela largura do próprio
+   compositor (a consulta de contêiner), e não pela da janela: o painel tem três tamanhos e a alça. */
+.comp { container: comp / inline-size; }
+/* A coluna do compositor nunca passa da largura dele: sem isto, a linha que não quebra alargava a coluna (e o campo
+   junto) em vez de encolher os seletores. */
+.comp:not(.filha) { grid-template-columns: minmax(0, 1fr); }
+.comp:not(.filha) .cr { flex-wrap: nowrap; min-width: 0; }
+.comp .cr > .btn { flex: none; }
+.comp .cr > .st { flex: 0 8 auto; min-width: 7px; }
+.comp .cr > .st i { flex: none; }
+.comp .cr > .st .st-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.modesf { display: flex; align-items: center; gap: 6px; flex: 0 1 auto; min-width: 0; }
+.modesf .sel { display: contents; }
+/* A largura de cada seletor é a base do flex, e não a da opção mais comprida da lista (a do modelo passa de 300 px):
+   assim os três cedem na mesma proporção quando o "Interromper" aparece. */
+.modesf select { flex: 0 1 124px; width: auto; min-width: 0; max-width: 124px; text-overflow: ellipsis; padding: 3px 6px; font-size: 12px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); }
+/* O modelo é o nome mais comprido ("Padrão · opus 5.5"); o modo, o mais curto ("Automático"). */
+.modesf .sel:first-child select { flex-basis: 140px; max-width: 140px; }
+.modesf .sel:last-child select { flex-basis: 116px; max-width: 116px; }
+.modesf select:disabled { opacity: .6; cursor: not-allowed; }
+.comp .cr > .interromper { gap: 5px; }
+/* "Rascunho guardado": uma marca mínima na borda de baixo do campo, fora do fluxo (a altura do compositor não muda
+   quando ela aparece). Fica presa à linha do campo na grade (a segunda, quando há fichas de anexo acima dele). */
+.comp > .rasc { position: absolute; grid-column: 1 / 2; grid-row: 1 / 2; left: 10px; bottom: -7px; height: 13px; pointer-events: none; }
+.comp:has(> .anexos-comp) > .rasc { grid-row: 2 / 3; }
+.comp > .rasc > span { display: inline-flex; align-items: center; gap: 3px; padding: 0 5px; border-radius: 6px; background: var(--surface); color: var(--ink-3); font-size: 10px; line-height: 13px; white-space: nowrap; pointer-events: auto; }
+.comp > .rasc svg { color: var(--ok); }
+/* O estado por extenso só onde a linha inteira cabe (a tela cheia e o painel bem largo); senão, só a bolinha colorida,
+   com o texto na dica e no nome lido. */
+@container comp (max-width: 799px) {
+  .comp .cr > .st { gap: 0; }
+  .comp .cr > .st .st-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* No painel lateral, o "Interromper" fica só com o ícone (o nome continua lido e na dica): com o texto, os três
+   seletores ficavam com menos de 95 px cada um durante o turno. */
+@container comp (max-width: 559px) {
+  .comp .cr > .interromper { padding-inline: 7px; }
+  .comp .cr > .interromper .bt-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+.falar { color: var(--ink-2); touch-action: none; user-select: none; -webkit-user-select: none; }
+.falar:disabled { opacity: .45; cursor: not-allowed; }
+/* Ouvindo (um clique começa, outro para): um comprimido vermelho com o microfone, as barras e o cronômetro. O texto
+   usa a cor da superfície, que contrasta com o vermelho de cada tema. */
+.falar.ouvindo, .falar.ouvindo:hover:not(:disabled) { display: inline-flex; align-items: center; gap: 6px; width: auto; padding: 0 9px; border-radius: 999px; color: var(--surface); background: var(--bad); }
+.falar-nivel { display: inline-flex; align-items: center; gap: 2px; height: 14px; }
+/* As barras não medem o volume (Falar.tsx): baixas e lentas no silêncio, altas e rápidas enquanto chega fala. Só
+   `transform`, para não refazer o layout a cada quadro. */
+.falar-nivel i { width: 2.5px; height: 14px; border-radius: 2px; background: currentColor; transform: scaleY(.25); animation: falar-nivel 1.5s ease-in-out infinite; }
+.falar-nivel i:nth-child(2) { animation-delay: .15s; }
+.falar-nivel i:nth-child(3) { animation-delay: .3s; }
+.falar-nivel i:nth-child(4) { animation-delay: .45s; }
+.falar-nivel i:nth-child(5) { animation-delay: .6s; }
+.falar.falando .falar-nivel i { animation-name: falar-nivel-alto; animation-duration: .8s; }
+@keyframes falar-nivel { 0%, 100% { transform: scaleY(.22); } 50% { transform: scaleY(.5); } }
+@keyframes falar-nivel-alto { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+/* Sem movimento (o app.css tira toda animação): as barras ficam paradas em alturas diferentes, mais altas com fala. */
+@media (prefers-reduced-motion: reduce) {
+  .falar-nivel i:nth-child(odd) { transform: scaleY(.3); }
+  .falar-nivel i:nth-child(even) { transform: scaleY(.5); }
+  .falar.falando .falar-nivel i:nth-child(odd) { transform: scaleY(.65); }
+  .falar.falando .falar-nivel i:nth-child(even) { transform: scaleY(1); }
+}
+.falar-tempo { font: 600 11.5px/1 var(--f-mono); font-variant-numeric: tabular-nums; }
+.falar-dica { margin: 0; font-size: 11.5px; line-height: 1.4; color: var(--bad); }
+
+/* Os anexos da mensagem da pessoa no fio: à direita, como o balão dela; a imagem abre maior com um clique. */
+.anexos-fio { margin-top: 6px; justify-content: flex-end; }
+.anexos-fio .anexo-img button { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 8px; }
+.anexos-fio .anexo-img img { display: block; max-width: min(220px, 100%); max-height: 160px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--surface-2); }
+/* O visor de anexos: por cima de tudo, com o nome e o tamanho no alto; a imagem cabe na janela e um clique a leva ao
+   tamanho real (aí o corpo rola); o texto é texto; o resto é a ficha com "Baixar". */
+.ver-imagem { position: fixed; inset: 0; z-index: 200; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 12px; padding: 16px 24px 24px; background: rgba(8, 10, 16, .86); cursor: zoom-out; }
+.visor-cab { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 8px 6px 12px; border-radius: 12px; background: var(--surface); color: var(--ink-2); border: 1px solid var(--line-2); cursor: default; }
+.visor-cab > svg { flex: none; }
+.visor-cab .sp { flex: 1; }
+.visor-cab .btn { flex: none; text-decoration: none; }
+.visor-nome { display: grid; min-width: 0; line-height: 1.25; }
+.visor-nome b { color: var(--ink); font-weight: 600; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.visor-nome small { color: var(--ink-3); font-size: 11.5px; }
+.visor-corpo { min-height: 0; min-width: 0; display: grid; justify-items: center; align-items: center; overflow: hidden; }
+.visor-corpo.ampliada { overflow: auto; justify-items: start; align-items: start; }
+.visor-img { display: block; min-height: 0; max-height: 100%; max-width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 8px; }
+.ver-imagem img { display: block; max-width: 100%; max-height: calc(100vh - 110px); min-height: 0; object-fit: contain; border-radius: 8px; background: var(--surface); }
+.visor-corpo.ampliada .visor-img { max-width: none; max-height: none; cursor: zoom-out; }
+.visor-corpo.ampliada .visor-img img { max-width: none; max-height: none; }
+.visor-texto { width: min(980px, 100%); max-height: 100%; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; border-radius: 10px; background: var(--surface); border: 1px solid var(--line-2); cursor: default; overflow: hidden; }
+.visor-texto pre { margin: 0; padding: 14px 16px; overflow: auto; font: 12px/1.5 var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+.visor-nota { margin: 0; padding: 7px 16px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 11.5px; }
+.visor-ficha { display: grid; justify-items: center; gap: 6px; max-width: min(460px, 100%); padding: 26px 28px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line-2); color: var(--ink-2); text-align: center; cursor: default; }
+.visor-ficha b { color: var(--ink); font-size: 14px; overflow-wrap: anywhere; }
+.visor-ficha span { color: var(--ink-3); font-size: 12px; }
+.visor-ficha p { margin: 6px 0 8px; font-size: 12.5px; line-height: 1.45; }
+.visor-ficha .btn { text-decoration: none; }
+@media (max-width: 760px) {
+  .ver-imagem { padding: 8px; gap: 8px; }
+  .visor-cab { flex-wrap: wrap; }
+  .visor-cab .btn { min-height: 44px; }
+  .anexo-ficha .anexo-ver { min-height: 44px; }
+}
+/* A ficha que abre o visor: um botão sem cara de botão, do tamanho da ficha. */
+.anexo-ficha .anexo-ver { display: inline-flex; align-items: center; gap: 7px; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: zoom-in; border-radius: 6px; }
+
+/* O esqueleto da primeira leitura (comum/Esqueleto.tsx; EsqueletoDoFio, em painel/Fio.tsx): mensagens com o trilho e
+   o ponto, no fio e no painel do assunto que abre. A recarga não volta a ele. */
+.fio-esq { display: grid; gap: 2px; align-content: start; }
+.fio-esq .body { display: grid; gap: 7px; padding: 8px 0 10px; }
+.fio-esq .rail .esq-ponto { position: relative; margin-top: 9px; }
+.painel-esq { flex: 1 1 0; min-height: 0; overflow: hidden; }
+.painel-esq > .bloco { display: grid; gap: 8px; margin-bottom: 8px; }
+.painel-esq > .ev { margin: 0 18px; }
+.promover > .esq { justify-self: stretch; }

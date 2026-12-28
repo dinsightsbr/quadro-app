@@ -1,0 +1,186 @@
+/* A navegação: o topo com o caminho, a barra lateral com as 3 seções (recolhida num trilho de ícones, abre por cima
+   com o ponteiro), o cabeçalho de cada tela, a faixa de Assuntos (as vistas, a busca, os filtros e as ações numa
+   linha) e a barra de baixo da janela estreita. O conteúdo de cada tela entra nela sem rolar sozinho (a classe
+   `embutida`, navegacao/Cabeca.tsx). */
+
+/* ---------- o número de um item ---------- */
+.nv-cnt { flex: none; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; display: inline-grid; place-items: center; font: 600 11px var(--f-mono); background: var(--surface-3); color: var(--ink-2); }
+.nv-cnt.pede { background: var(--warn); color: var(--bg); }
+
+/* ---------- o topo ---------- */
+.top { gap: 10px 12px; flex-wrap: nowrap; min-height: 54px; padding-block: 8px; }
+.top .mark { color: var(--ink); text-decoration: none; white-space: nowrap; border-radius: 8px; }
+.top .mark:hover { text-decoration: none; }
+.top .selo { flex: none; }
+.nv-cam { display: flex; align-items: center; gap: 2px; min-width: 0; margin-left: 6px; padding-left: 14px; border-left: 1px solid var(--line); font-size: 13.5px; color: var(--ink-3); overflow: hidden; }
+.nv-passo { display: inline-flex; align-items: center; gap: 2px; min-width: 0; }
+.nv-passo a { padding: 3px 6px; border-radius: 7px; color: var(--ink-2); font-weight: 500; white-space: nowrap; text-decoration: none; }
+.nv-passo a:hover { background: var(--surface-3); color: var(--ink); text-decoration: none; }
+.nv-passo b { font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 3px 4px; }
+.nv-passo .ic { color: var(--ink-3); }
+.top .topdir { flex-wrap: nowrap; gap: 6px; margin-left: auto; justify-content: flex-end; }
+.nv-busca { display: flex; align-items: center; gap: 8px; min-width: 230px; border: 1px solid var(--line-2); background: var(--surface-2); border-radius: 10px; padding: 6px 8px 6px 10px; color: var(--ink-3); font-size: 13px; }
+.nv-busca:hover { border-color: var(--edge); color: var(--ink-2); }
+.nv-busca kbd { margin-left: auto; font: 500 11px var(--f-mono); border: 1px solid var(--line-2); border-radius: 5px; padding: 0 5px; color: var(--ink-3); background: var(--surface); }
+.nv-sino { position: relative; width: 34px; height: 34px; }
+.nv-sino .nv-cnt { position: absolute; top: 0; right: -2px; min-width: 16px; height: 16px; font-size: 9.5px; padding: 0 4px; }
+
+/* ---------- a casca ---------- */
+.nv-casca { flex: 1; min-height: 0; display: flex; }
+.nv-casca > main { flex: 1; min-width: 0; }
+
+/* ---------- a barra lateral ---------- */
+/* As seções não têm cabeçalho: entre um grupo e outro fica só uma linha fina (o nome do grupo é o aria-label,
+   BarraLateral.tsx). Os grupos e os itens têm a mesma medida nos três estados (o trilho, aberta por cima e fixada
+   pelo alfinete): abrir, fixar ou soltar a barra não tira nenhum item do lugar, e o ícone fica sempre no meio do
+   trilho. Os itens são baixos (29 px, letra de 12,5 px) e os grupos, juntos: o espaço que sobra é da seção "Em
+   andamento" (estilo/andamento.css). O rodapé é uma linha de ícones: o alfinete, os atalhos e o modo denso. */
+.nv-lado { flex: none; position: relative; width: 244px; display: flex; flex-direction: column; padding: 10px 8px 8px; border-right: 1px solid var(--line); background: var(--surface); overflow: hidden auto; transition: width .18s ease, margin-right .18s ease; }
+.nv-grupos { display: grid; gap: 5px; }
+.nv-g { display: grid; gap: 1px; }
+.nv-g + .nv-g { border-top: 1px solid var(--line); padding-top: 5px; }
+.nv-sb { display: flex; align-items: center; gap: 10px; width: 100%; color: var(--ink-2); padding: 4px 10px 4px 15px; border-radius: 8px; font-size: 12.5px; font-weight: 500; min-height: 29px; text-decoration: none; position: relative; }
+.nv-sb:hover { background: var(--surface-3); color: var(--ink); text-decoration: none; }
+.nv-sb[aria-current='page'] { background: var(--surface-3); color: var(--ink); box-shadow: inset 3px 0 0 var(--accent); }
+.nv-sb .t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nv-sb small { font-size: 10.5px; color: var(--ink-3); font-weight: 500; white-space: nowrap; }
+.nv-sb .nv-cnt { min-width: 18px; height: 18px; padding: 0 5px; font-size: 10.5px; }
+.nv-grupos, .nv-pe { flex: none; }
+/* O rodapé: os três botões lado a lado. O alfinete fica no mesmo lugar nos três estados (o meio do trilho). */
+.nv-pe { display: flex; align-items: center; gap: 2px; margin-top: 6px; padding: 6px 0 0 10px; border-top: 1px solid var(--line); }
+.nv-grupos + .nv-pe { margin-top: auto; }
+.nv-pe .ib { width: 28px; height: 28px; }
+.nv-pe [data-alfinete][aria-pressed='true'] { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+
+/* Recolhida (o padrão): o trilho de ícones (o nome fica no aria-label e na dica). Com o ponteiro em cima ou o foco
+   do teclado dentro, abre por cima do conteúdo (`flutua`): cresce para a direita sem empurrar o quadro (a margem
+   negativa devolve a largura que ganhou). As duas têm a mesma medida na vertical e o ícone no mesmo lugar: quando a
+   barra abre, o ponteiro continua em cima do item em que estava. No trilho o rodapé mostra só o alfinete (três
+   botões não cabem lado a lado em 64 px): os atalhos e o modo denso aparecem à direita dele quando a barra abre, sem
+   tirá-lo do lugar. Fixada pelo alfinete, fica ao lado do conteúdo, com tudo no mesmo lugar. */
+.nv-lado.trilho { width: 64px; }
+.nv-lado.flutua { z-index: 50; margin-right: -180px; box-shadow: 8px 0 28px -6px rgba(0, 0, 0, .32); }
+.nv-lado.trilho .nv-sb .t, .nv-lado.trilho .nv-sb small { display: none; }
+.nv-lado.trilho .nv-sb .nv-cnt { position: absolute; top: -1px; right: 0; min-width: 15px; height: 15px; font-size: 9.5px; padding: 0 4px; }
+.nv-lado.trilho .nv-pe > :not([data-alfinete]) { display: none; }
+/* O botão do topo que traz a barra de volta, enquanto ela está escondida (⌘\). */
+.nv-mostrar-barra { flex: none; margin-right: -4px; }
+
+/* ---------- cada tela ---------- */
+.nv-tela-in { position: absolute; inset: 0; display: flex; flex-direction: column; min-height: 0; }
+.nv-tela-in.nv-rola { display: block; overflow: auto; }
+.nv-cab { flex: none; padding: 22px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+/* O título e o conteúdo têm a mesma coluna, em toda tela que rola inteira. */
+.nv-rola > .nv-cab, .nv-rola > .iv > .iw, .nv-rola > .nv-conteudo { max-width: 1100px; margin-inline: auto; }
+.nv-tela.cheia .nv-cab { padding-inline: 24px; padding-bottom: 12px; }
+/* A tela que usa a largura toda (o Mapa): o cabeçalho alinha com o conteúdo, na mesma margem (.gut). */
+.nv-cab-l { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.nv-cab-t { flex: 1 1 420px; min-width: 0; }
+.nv-cab h1 { margin: 0; font: 650 24px/1.2 var(--f-ui); letter-spacing: -.02em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.nv-cab p { margin: 5px 0 0; font-size: 14px; color: var(--ink-2); max-width: 820px; line-height: 1.5; }
+.nv-cab p b { color: var(--ink); font-weight: 600; }
+.nv-cab-a { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.nv-sub { display: none; }
+.nv-barra { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.nv-palco { flex: 1; min-height: 0; position: relative; border-top: 1px solid var(--line); }
+/* Assuntos: o cabeçalho é enxuto, só a faixa. O caminho do topo já diz onde se está; o título continua na página
+   para o leitor de tela (nomeia a tela), e a frase é a dica do "i" da faixa. */
+.nv-tela.enxuta .nv-cab { padding-top: 8px; padding-bottom: 8px; }
+.nv-tela.enxuta .nv-cab-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.nv-tela.enxuta .nv-barra { margin-top: 0; }
+
+/* ---------- a faixa de Assuntos ---------- */
+/* Uma linha só: as vistas, o "i", as máquinas, a busca, os filtros e, à direita, "Novo assunto" e o "⋯". Sem espaço, a
+   faixa quebra em mais linhas: nada passa por cima de nada nem sai da tela. `.tb` é cada grupo de ferramentas do quadro
+   na faixa (a busca, os filtros e as ações); a busca e o "⋯" chegam por portal, cada um no seu `.nv-lugar`. */
+.nv-faixa { position: relative; gap: 6px 8px; min-height: 30px; }
+.nv-sep { flex: none; width: 1px; height: 18px; background: var(--line-2); margin: 0 2px; }
+.nv-lugar:not([hidden]) { display: contents; }
+.tb { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.tb-filtros { flex: none; }
+.tb-filtros select { height: 26px; background: var(--surface); border: 1px solid var(--line-2); border-radius: 8px; padding: 0 6px; font-size: 12px; font-weight: 500; color: var(--ink); }
+.tb-dir { flex: none; margin-left: auto; }
+/* A busca: fechada, só a lupa. Aberta, o campo ocupa o que sobra na linha (de 150 a 300 px), sem empurrar o resto. */
+.tbs { color: var(--ink-3); }
+.tb-busca.aberta { flex: 1 1 0; min-width: 150px; max-width: 300px; }
+.tb-busca.aberta .tbs { color: var(--ink); }
+.tb-campo:not([hidden]) { flex: 1 1 0; min-width: 0; height: 26px; display: flex; align-items: center; gap: 4px; padding: 0 4px 0 8px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface); }
+.tb-campo:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 24%, transparent); }
+.tb-campo input { flex: 1 1 0; min-width: 0; width: 100%; border: 0; background: none; outline: none; padding: 0; color: var(--ink); font-size: 12.5px; }
+.tb-campo input::placeholder { color: var(--ink-3); }
+.tb-campo input::-webkit-search-cancel-button { display: none; }
+.tbinfo { flex: none; font-size: 12px; color: var(--ink-3); white-space: nowrap; padding: 0 4px; }
+/* O "i": a frase da tela numa dica, embaixo da faixa e começando na borda dela (cabe em qualquer largura). */
+.nv-info { flex: none; display: inline-flex; }
+.nv-info-b { width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink-3); cursor: help; }
+.nv-info-b::before { content: 'i'; width: 18px; height: 18px; display: grid; place-items: center; border: 1px solid var(--line-2); border-radius: 50%; font: italic 600 11px/1 Georgia, 'Times New Roman', serif; }
+.nv-info-b:hover, .nv-info.aberta .nv-info-b { color: var(--ink); }
+.nv-info-b:hover::before, .nv-info.aberta .nv-info-b::before { border-color: var(--edge); background: var(--surface-2); }
+.nv-info-dica { display: none; position: absolute; z-index: 26; top: calc(100% + 6px); left: 0; width: max-content; max-width: min(560px, 100%); padding: 9px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); box-shadow: var(--sh-lg); font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.nv-info-dica b { color: var(--ink); font-weight: 600; }
+.nv-info.aberta .nv-info-dica { display: block; }
+/* O menu "⋯" do quadro: Reorganizar e Arquivo. */
+.tb-mais { position: relative; display: inline-flex; }
+.tb-menu { position: absolute; z-index: 26; top: calc(100% + 6px); right: 0; min-width: 228px; display: grid; gap: 1px; padding: 5px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); box-shadow: var(--sh-lg); }
+.tb-menu button { display: grid; gap: 1px; justify-items: start; width: 100%; padding: 7px 10px; border: 0; border-radius: 8px; background: none; color: var(--ink); font-size: 13px; font-weight: 500; text-align: left; }
+.tb-menu button span { display: inline-flex; align-items: center; gap: 6px; }
+.tb-menu button small { font-size: 11.5px; font-weight: 400; color: var(--ink-3); }
+.tb-menu button:hover:not(:disabled), .tb-menu button:focus-visible { background: var(--surface-3); }
+.tb-menu button:disabled { color: var(--ink-3); }
+.tb-menu button[aria-checked='true'] { color: var(--accent); }
+
+/* O conteúdo embutido numa tela: quem rola é a tela. */
+.nv-rola .iv { position: static; inset: auto; overflow: visible; }
+.nv-rola > .iv > .iw, .nv-rola > .nv-conteudo { padding-top: 14px; }
+.iv.embutida > .iw { max-width: none; margin: 0; padding: 0; }
+.iv.embutida + .iv.embutida, .nv-conteudo > * + .iv.embutida { margin-top: 28px; }
+.ih-secao { margin: 0; font: 650 18px/1.25 var(--f-ui); letter-spacing: -.01em; }
+.maqs.em-tela { display: block; }
+.maqs.em-tela .maqtela.novo { position: static; inset: auto; transform: none; width: auto; max-width: 760px; max-height: none; overflow: visible; padding: 0; gap: 12px; z-index: auto; }
+.maqtela-resumo { margin: 0; color: var(--ink-2); font-size: 13px; }
+.maqtela ul { gap: 8px; }
+.maqtela li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; }
+.maqtela li > b { font-size: 14px; }
+.maqtela h4 { margin-top: 10px; font-size: 14px; }
+
+/* ---------- a barra de baixo da janela estreita ---------- */
+.nv-baixo { display: none; }
+
+@media (max-width: 900px) {
+  .nv-lado { display: none; }
+  .nv-baixo { flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); background: var(--surface); padding: 4px 4px max(4px, env(safe-area-inset-bottom, 0px)); }
+  .nv-baixo a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; font-size: 11px; font-weight: 600; color: var(--ink-3); border-radius: 10px; position: relative; min-height: 48px; text-decoration: none; }
+  .nv-baixo a:hover { text-decoration: none; }
+  .nv-baixo a[aria-current='page'] { color: var(--ink); background: var(--surface-3); }
+  .nv-baixo .nv-cnt { position: absolute; top: 2px; left: calc(50% + 6px); min-width: 16px; height: 16px; font-size: 9.5px; padding: 0 4px; }
+  .top { padding-block: 6px; min-height: 50px; gap: 6px; }
+  .top .mark .t, .nv-busca .t, .nv-busca kbd { display: none; }
+  .nv-busca { min-width: 0; border: 0; background: none; padding: 6px; }
+  .nv-cam { margin-left: 2px; padding-left: 8px; font-size: 13px; }
+  .nv-passo.grp, .nv-passo.grp + .nv-passo > .ic { display: none; }
+  .nv-sub { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 3px; margin-bottom: 12px; }
+  .nv-sub::-webkit-scrollbar { display: none; }
+  .nv-sub a { flex: none; padding: 6px 12px; border-radius: 7px; font-size: 13px; font-weight: 500; color: var(--ink-2); white-space: nowrap; text-decoration: none; }
+  .nv-sub a[aria-current='page'] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, .2), 0 0 0 1px var(--line); }
+  .nv-cab { padding-top: 14px; }
+  .nv-tela.cheia .nv-cab { padding-inline: 14px; }
+  .nv-cab h1 { font-size: 21px; }
+  .nv-cab p { font-size: 13.5px; }
+  .nv-vistas { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  /* Na janela estreita, o painel aberto ocupa a tela de Assuntos inteira (fechar volta às vistas). */
+  .nv-tela.compacta .nv-cab { display: none; }
+  .nv-tela.compacta .nv-palco { border-top: 0; }
+  .nv-vistas button { flex: none; white-space: nowrap; }
+  /* A faixa quebra em linhas: as vistas na primeira; as máquinas, a lupa e, à direita, "Novo assunto" e o "⋯" na
+     segunda; os filtros na terceira; e o campo da busca, aberto, numa linha só dele. */
+  .nv-faixa { gap: 8px 6px; }
+  .nv-sep, .nv-mostrar-barra { display: none; }
+  .nv-faixa .tb-dir { order: 1; }
+  .nv-faixa .tb-filtros { order: 2; }
+  .tb-busca.aberta { flex-basis: 100%; max-width: none; order: 9; }
+  .nv-tela.enxuta .nv-cab { padding-top: 10px; padding-bottom: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-lado { transition: none; }
+}

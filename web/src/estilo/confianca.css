@@ -1,0 +1,15 @@
+/* "Você confia nesta pasta?" (comum/CaixaDeConfianca.tsx) e a lista dos repositórios de confiança, na tela Máquinas. */
+.confia { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; border: 1px solid color-mix(in srgb, var(--warn) 42%, transparent); background: var(--warn-weak); border-radius: 12px; padding: 11px 13px; font-size: 12.5px; color: var(--ink-2); }
+.confia h4 { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink); }
+.confia p { margin: 0; }
+.confia code { font: 11.5px/1.45 var(--f-mono); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.confia-lista { display: grid; gap: 8px; max-height: 220px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 8px 10px; }
+.confia-lista b { font-size: 12px; color: var(--ink); }
+.confia-lista ul { list-style: none; margin: 3px 0 0; padding: 0; display: grid; gap: 3px; }
+.confia-lista li { overflow-wrap: anywhere; }
+.confia-lista li > span { font-weight: 500; color: var(--ink); }
+.confia-lista small { color: var(--ink-3); }
+.confia .row { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: flex-start; }
+.confia.faixa { margin: 10px 14px 0; flex: none; }
+.comp .confia { margin-bottom: 8px; }
+.confiadas code { font: 11.5px var(--f-mono); overflow-wrap: anywhere; }

@@ -1,0 +1,50 @@
+{
+  "name": "quadro-app",
+  "version": "0.1.0",
+  "description": "A local board for your Claude Code sessions, across accounts and machines (interface in Brazilian Portuguese)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dinsightsbr/quadro-app.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node scripts/iniciar.mjs",
+    "entrar": "node scripts/entrar.ts",
+    "parear": "node scripts/parear.ts",
+    "confiar": "node scripts/confiar.ts",
+    "demo": "node scripts/demo/demo.ts",
+    "simular": "QUADRO_SIMULAR=1 node scripts/iniciar.mjs",
+    "dev:servidor": "QUADRO_SIMULAR=1 node --watch servidor/main.ts",
+    "dev:web": "vite",
+    "build": "tsc -p tsconfig.servidor.json && tsc -p tsconfig.web.json && vite build",
+    "politica-de-rotas": "node scripts/politica-de-rotas.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.357",
+    "@fontsource/geist": "^5.3.0",
+    "@fontsource/geist-mono": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "@xyflow/react": "^13.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.10",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jsdom": "^31.0.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.2"
+  }
+}

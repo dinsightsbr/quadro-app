@@ -1,0 +1,24 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: deps
+    groups:
+      # The Agent SDK stays out of the groups: it runs the sessions, so each update gets its own review.
+      production:
+        dependency-type: production
+        update-types: [minor, patch]
+        exclude-patterns: ["@anthropic-ai/*"]
+      development:
+        dependency-type: development
+        update-types: [minor, patch]

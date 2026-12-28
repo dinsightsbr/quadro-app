@@ -1,0 +1,51 @@
+/* Os estados de um assunto: o estado vem com a marca e a frase, e a marca muda de forma, não só de cor (a cor é da
+   conta).
+   - run (Trabalhando: turno vivo): o ponto cheio que pulsa (app.css).
+   - fundo (Esperando tarefa em segundo plano): o anel aberto que gira.
+   - wait (Precisa de você): o ponto âmbar com o halo.
+   - idle (Aguardando sua mensagem): o ponto neutro, parado.
+   - parada (Parada: a próxima mensagem retoma): o anel vazio.
+   De longe e de muito longe valem as regras de desempenho do app.css (nada gira, a marca é um bloco cheio). */
+
+.st.fundo { color: var(--accent); }
+.st.fundo i { background: none; border: 2px solid currentColor; border-right-color: transparent; box-sizing: border-box; width: 9px; height: 9px; animation: estado-gira 1.4s linear infinite; }
+.st.wait i { box-shadow: 0 0 0 3px var(--warn-weak); }
+.st.parada { color: var(--ink-3); }
+.st.parada i { background: none; border: 2px solid currentColor; box-sizing: border-box; width: 9px; height: 9px; }
+/* espera (Esperando algo de fora: CI, revisão, janela da conta): a meia-lua azul, parada. É azul neutro, e não
+   âmbar: nada ali depende da pessoa. */
+.st.espera { color: var(--espera); }
+.st.espera i { background: linear-gradient(to right, currentColor 50%, transparent 50%); border: 2px solid currentColor; box-sizing: border-box; width: 9px; height: 9px; }
+
+/* Perto: o estado do cartão é curto e sempre igual por estado (quadro/cartao.ts), numa linha só, e não encolhe: a
+   frase inteira fica na dica. Antes ele quebrava em duas linhas e empurrava o resto do cartão para baixo. */
+.node .nh .st { white-space: nowrap; flex: none; }
+.node .nh .st i { flex: none; }
+
+@keyframes estado-gira { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .st.fundo i { animation: none; } }
+
+/* De longe (.longe) o estado é uma linha com reticências e nada anima; de muito longe (.muito-longe), um bloco cheio. */
+.longe .node .nh .st { white-space: nowrap; flex: 0 1 auto; }
+.longe .node .st.fundo i { animation: none; width: 15px; height: 15px; border-width: 3px; }
+.longe .node .st.parada i { width: 15px; height: 15px; border-width: 3px; }
+.longe .node .st.espera i { width: 15px; height: 15px; border-width: 3px; }
+.longe .node .st.wait i { box-shadow: none; }
+.muito-longe .node .st.fundo i, .muito-longe .node .st.parada i, .muito-longe .node .st.espera i { background: currentColor; border: 0; width: 96px; height: 96px; }
+.longe .node.dim:not(.alvo) .st.fundo { color: color-mix(in srgb, var(--accent) 30%, var(--bg)); }
+.longe .node.dim:not(.alvo) .st.parada { color: color-mix(in srgb, var(--ink-3) 30%, var(--bg)); }
+.longe .node.dim:not(.alvo) .st.espera { color: color-mix(in srgb, var(--espera) 30%, var(--bg)); }
+
+/* ---------- as esperas: "Esperando: CI do PR #12, há 8 min" ---------- */
+/* A linha das esperas por algo de fora, no cartão, na Lista e no cabeçalho do painel: azul neutro, com reticências,
+   e o que destrava cada uma na dica. */
+.esp { display: block; min-width: 0; color: var(--espera); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A que depende da pessoa continua em âmbar. */
+.esp.dono { color: var(--warn); }
+.nagora > .nespera { display: block; margin: 0; line-height: 18px; }
+/* O CI que falhou num PR do assunto: aparece, em vermelho, e não vira "Precisa de você". */
+.nci { flex: 0 1 auto; min-width: 0; white-space: nowrap; font: 500 10.5px/1.5 var(--f-ui); color: var(--bad); border: 1px solid color-mix(in srgb, var(--bad) 50%, transparent); background: color-mix(in srgb, var(--bad) 10%, transparent); border-radius: 999px; padding: 0 7px; text-decoration: none; }
+.nci:hover { background: color-mix(in srgb, var(--bad) 20%, transparent); }
+.nci:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.nchips > .nci { line-height: 16px; }
+.longe .node .nci { display: none; }

@@ -1,0 +1,74 @@
+/* As conversas em andamento: a faixa de uma linha embaixo do topo, a lista inteira do "+N" e a seção "Em andamento"
+   da barra lateral. As três usam a mesma ficha (`.and-i`: a bolinha da conta, o título e o sinal); cada lugar só a
+   arruma. */
+
+/* ---------- a ficha ---------- */
+.and-i { display: inline-flex; align-items: center; gap: 6px; min-width: 0; height: 22px; padding: 0 7px; border: 0; border-radius: 7px; background: none; color: var(--ink-2); font: 500 12px/1 var(--f-ui); text-align: left; cursor: pointer; }
+.and-i:hover { background: var(--surface-3); color: var(--ink); }
+.and-i:focus-visible { outline-offset: -2px; }
+/* A do assunto com o painel aberto. */
+.and-i[aria-current] { background: var(--surface-3); color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+.and-c { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--ink-3)); }
+.and-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.5; }
+.and-s { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; white-space: nowrap; color: var(--ink-3); }
+.and-s em { font-style: normal; }
+.and-p { position: relative; flex: none; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+/* Precisa da pessoa: âmbar, com o motivo. */
+.and-i[data-sinal='pede'] .and-s { color: var(--warn); }
+/* Trabalhando: o ponto que pulsa. O pulso é um anel que cresce e some por `transform` e `opacity` (não repinta a faixa). */
+.and-i[data-sinal='trabalha'] .and-s, .and-i[data-sinal='fundo'] .and-s { color: var(--accent); }
+.and-i[data-sinal='trabalha'] .and-p::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: currentColor; animation: and-pulso 1.8s ease-out infinite; }
+@keyframes and-pulso { from { transform: scale(1); opacity: .55; } to { transform: scale(2.7); opacity: 0; } }
+/* O turno espera tarefa em segundo plano: a meia-lua (metade cheia), parada. */
+.and-i[data-sinal='fundo'] .and-p { width: 8px; height: 8px; box-sizing: border-box; border: 1.5px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+/* Parada, esperando algo de fora (o CI, a janela da conta): azul neutro, o anel vazio, parado. */
+.and-i[data-sinal='espera'] .and-s { color: var(--espera); }
+.and-i[data-sinal='espera'] .and-p { width: 8px; height: 8px; box-sizing: border-box; border: 1.5px solid currentColor; background: none; }
+/* Terminou e a pessoa ainda não abriu. */
+.and-i[data-sinal='novo'] .and-s { color: var(--ok); }
+@media (prefers-reduced-motion: reduce) {
+  .and-i[data-sinal='trabalha'] .and-p::after { animation: none; display: none; }
+}
+
+/* ---------- a faixa embaixo do topo ---------- */
+.and-faixa { flex: none; position: relative; z-index: 9; display: flex; align-items: center; gap: 4px; height: 29px; padding: 0 10px 0 8px; background: var(--surface); border-bottom: 1px solid var(--line); }
+/* Com mais fichas do que cabem, a faixa rola de lado (sem a barra de rolagem, que não cabe em 28 px); o "+N" diz quantas ficaram de fora. */
+.and-rol { flex: 1 1 0; min-width: 0; height: 100%; display: flex; align-items: center; gap: 3px; margin: 0; padding: 0; list-style: none; overflow: auto hidden; scrollbar-width: none; }
+.and-rol::-webkit-scrollbar { display: none; }
+.and-rol li { flex: none; display: flex; }
+.and-rol .and-i { max-width: 232px; }
+.and-rol .and-i[data-sinal='pede'] { background: var(--warn-weak); color: var(--ink); }
+.and-rol .and-i[data-sinal='pede']:hover, .and-rol .and-i[data-sinal='pede'][aria-current] { background: color-mix(in srgb, var(--warn) 22%, var(--surface)); }
+/* Sobre esse fundo mais forte, o motivo em âmbar puro ficava em 4,4:1 no tema claro: com um quinto da tinta, 5,6:1. */
+.and-rol .and-i[data-sinal='pede']:hover .and-s, .and-rol .and-i[data-sinal='pede'][aria-current] .and-s { color: color-mix(in srgb, var(--warn) 80%, var(--ink)); }
+/* Na faixa, quem trabalha mostra só o ponto: a palavra fica na dica e no nome do botão. */
+.and-rol .and-i[data-sinal='trabalha'] em { display: none; }
+.and-mais { flex: none; height: 20px; min-width: 32px; padding: 0 7px; border: 1px solid var(--line-2); border-radius: 99px; background: var(--surface-2); color: var(--ink-2); font: 600 11px/1 var(--f-mono); cursor: pointer; }
+.and-mais:hover, .and-mais[aria-expanded='true'] { border-color: var(--edge); color: var(--ink); background: var(--surface-3); }
+/* A lista inteira, por grupo. */
+.and-tudo { position: absolute; z-index: 60; top: calc(100% + 4px); right: 8px; width: min(400px, calc(100vw - 16px)); max-height: min(70vh, 540px); overflow: hidden auto; display: grid; gap: 8px; padding: 8px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); box-shadow: var(--sh-lg); }
+.and-tudo > div { display: grid; gap: 1px; }
+.and-tudo .rot { padding: 2px 7px 3px; font: 600 10.5px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.and-tudo .and-i { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; gap: 8px; width: 100%; height: 27px; font-size: 12.5px; }
+
+/* ---------- a seção "Em andamento" da barra lateral ---------- */
+/* Ocupa o que sobra entre os itens e o rodapé, e rola por dentro. O título vai em cima da linha que a separa dos itens
+   (não ocupa altura: no trilho ele some e as linhas não saem do lugar). Cada linha: o sinal (no mesmo eixo dos ícones
+   dos itens, o meio do trilho), o título e a bolinha da conta. No trilho, só o sinal. */
+.nv-and { flex: 1 1 0; min-height: 58px; position: relative; display: flex; flex-direction: column; margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--line); }
+.nv-and .rot { position: absolute; top: -7px; left: 9px; padding: 0 6px; background: var(--surface); font: 600 10px/13px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
+.nv-and-l { flex: 1 1 0; min-height: 0; display: grid; align-content: start; gap: 1px; margin: 0; padding: 0; list-style: none; overflow: hidden auto; scrollbar-width: none; }
+.nv-and-l::-webkit-scrollbar { display: none; }
+.nv-and-l li { display: flex; min-width: 0; }
+.nv-and .and-i { flex: 1 1 0; height: 24px; gap: 8px; padding: 0 10px 0 15px; }
+.nv-and .and-s { order: -1; width: 18px; justify-content: center; }
+.nv-and .and-s em { display: none; }
+.nv-and .and-t { flex: 1 1 0; }
+.nv-and .and-c { order: 1; }
+.nv-and .and-i[aria-current] { box-shadow: inset 3px 0 0 var(--accent); }
+.nv-lado.trilho .nv-and .rot, .nv-lado.trilho .nv-and .and-t, .nv-lado.trilho .nv-and .and-c { display: none; }
+
+/* Na janela estreita (até 900 px) a faixa não aparece: lá o painel ocupa a tela, e o caminho é a barra de baixo. */
+@media (max-width: 900px) {
+  .and-faixa { display: none; }
+}

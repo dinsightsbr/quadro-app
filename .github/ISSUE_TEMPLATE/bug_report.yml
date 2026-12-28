@@ -1,0 +1,107 @@
+name: Bug report
+description: Something in Quadro doesn't work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! English or Portuguese are both fine.
+
+        **This page is public. Don't paste tokens, API keys, sign-in links, e-mail addresses or parts of private conversations, and check your screenshots.**
+        For security problems, please use private reporting instead (see SECURITY.md).
+
+  - type: input
+    id: quadro-version
+    attributes:
+      label: Quadro version
+      description: The output of `git rev-parse --short HEAD` in the Quadro folder.
+      placeholder: "0.1.0, commit abc1234"
+    validations:
+      required: true
+
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: The system and its version. Say if it is WSL.
+      placeholder: "Ubuntu 24.04, or macOS 26.1"
+    validations:
+      required: true
+
+  - type: input
+    id: versions
+    attributes:
+      label: Node, Claude Code and browser
+      description: The output of `node --version` and `claude --version`, and the browser you use.
+      placeholder: "Node v24.0.0, Claude Code 2.0.0, Firefox 140"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: account
+    attributes:
+      label: What kind of account is it?
+      options:
+        - The default Claude Code folder
+        - Another folder, in contas.json
+        - An account from iSessions
+        - An API key account
+        - It happens with npm run demo too
+        - Not related to an account
+    validations:
+      required: true
+
+  - type: dropdown
+    id: machine
+    attributes:
+      label: Where is the subject?
+      options:
+        - On this computer
+        - On a paired machine
+        - Not related to a subject
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Assuntos and click Novo assunto
+        2. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Screenshots help a lot. Hide names, projects and conversations first, or take them with `npm run demo`.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (optional)
+      description: |
+        What Quadro printed in the terminal where it runs.
+        It can show folders, machine names and a sign-in link. Read it and remove them before pasting.
+      render: text
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched the existing issues and this hasn't been reported yet.
+          required: true
+        - label: There is no token, key, sign-in link, e-mail address or private conversation in this report.
+          required: true

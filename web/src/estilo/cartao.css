@@ -1,0 +1,86 @@
+/* O cartão do Mapa com lugar fixo para cada zona. O que chega com a conversa (o estado, o motivo do "Precisa de
+   você", a última frase, o tempo e o custo, os avisos) troca o texto de uma zona e nunca a altura dela: o cartão não
+   "pula". De cima para baixo, no assunto (320 × 276, quadro/layout.ts):
+   - a cabeça, uma linha de 24 px: o estado curto, os avisos (que somem inteiros quando não cabem) e a conta;
+   - o bloco principal, 112 px: o título numa linha em cima do objetivo, ou só o objetivo (o título era o começo
+     dele); no cartão só com título, até 64 px (a altura do título), e a zona do agora fica com a altura que a caixa
+     do objetivo ocuparia;
+   - a zona do agora, um número fixo de linhas de 18 px (quadro/cartao.ts, `linhasDaZona`);
+   - a linha das etiquetas (issue, áreas e medida), 22 px, quando o assunto as tem;
+   - o rodapé, preso embaixo.
+   Nenhuma animação de layout. De longe (.longe) o cartão é o leve, e valem as regras de desempenho do app.css. */
+
+/* ---------- a cabeça ---------- */
+.topic > .nh, .child > .nh { height: 24px; }
+.longe .topic > .nh, .longe .child > .nh { height: auto; }
+/* Os avisos, do mais para o menos importante. A fileira quebra e tem a altura de uma linha só: o aviso que não cabe
+   inteiro desce para a linha de baixo, que não aparece. Nenhum aviso fica cortado no meio nem empurra o estado. */
+.nchips { flex: 1 1 0; min-width: 0; height: 18px; display: flex; flex-wrap: wrap; align-content: flex-start; align-items: center; justify-content: flex-end; gap: 14px 6px; overflow: hidden; }
+.nchips > * { flex: none; max-width: 100%; height: 18px; }
+.nchips > .narq, .nchips > .nteto { line-height: 16px; }
+.nchips ~ .corbtn, .nchips ~ .av { margin-left: 0; }
+
+/* ---------- o bloco principal: título, objetivo ou os dois ---------- */
+.nprinc { flex: none; display: flex; flex-direction: column; height: 112px; margin-top: 8px; overflow: hidden; }
+.nprinc > .ntitle { margin-top: 0; }
+.nprinc > .ngoal { flex: 1 1 0; min-height: 0; margin-top: 8px; padding: 7px 11px 8px; overflow: hidden; }
+/* Só o objetivo: a caixa ocupa o bloco inteiro, com três linhas. */
+.nprinc.ngoal { margin-top: 8px; padding: 9px 11px 10px; }
+.nprinc.ngoal > .ntitle { margin: 3px 0 0; font: italic 400 18px/1.2 var(--f-goal); letter-spacing: 0; color: var(--ink); white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+/* Só o título (sem objetivo fixado): maior, em até três linhas, e sem a caixa "Sem objetivo fixado". O bloco tem a
+   altura do título (que não muda com a conversa), e a zona do agora vem logo abaixo. */
+.m-titulo > .nprinc { height: auto; max-height: 64px; }
+.m-titulo > .nprinc > .ntitle { font-size: 17px; line-height: 1.25; letter-spacing: -.015em; white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; }
+
+/* ---------- a zona do agora: linhas fixas ---------- */
+.nagora { flex: none; margin-top: 8px; overflow: hidden; }
+.nagora.l0 { height: 0; }
+.nagora.l1 { height: 18px; }
+.nagora.l2 { height: 36px; }
+.nagora.l3 { height: 54px; }
+.nagora.l4 { height: 72px; }
+.nagora.l5 { height: 90px; }
+.nagora > .nnow { margin: 0; line-height: 18px; overflow-wrap: anywhere; }
+.nagora > .nnow.c1 { -webkit-line-clamp: 1; line-clamp: 1; }
+.nagora > .nnow.c2 { -webkit-line-clamp: 2; line-clamp: 2; }
+.nagora > .nnow.c3 { -webkit-line-clamp: 3; line-clamp: 3; }
+.nagora > .nnow.c4 { -webkit-line-clamp: 4; line-clamp: 4; }
+.nagora > .nnow.c5 { -webkit-line-clamp: 5; line-clamp: 5; }
+/* O que a pessoa tem de responder: uma linha por motivo, com reticências e o texto inteiro na dica. */
+.nagora > .nprecisa .pm { line-height: 18px; font-weight: 600; }
+.child.comrodape > .nagora { margin-top: 7px; }
+
+/* ---------- as etiquetas (issue, áreas e medida) e o rodapé ---------- */
+/* A linha das etiquetas fica presa logo acima do rodapé, no mesmo lugar em todos os cartões. */
+.topic > .nelo { height: 22px; margin-top: auto; }
+.topic > .nelo + .nfoot { margin-top: 6px; }
+/* Da mais para a menos importante: a issue, depois as áreas. A que não cabe inteira some inteira, como os avisos. */
+.nelo-chips { flex: 1 1 0; min-width: 0; height: 20px; display: flex; flex-wrap: wrap; align-content: flex-start; align-items: center; gap: 14px 5px; overflow: hidden; }
+.nelo-chips > *{ flex: none; }
+.nelo-chips > .nissue { max-width: min(100%, 168px); height: 20px; }
+.nelo .nmed { font-variant-numeric: tabular-nums; }
+.topic > .nfoot { flex: none; height: 27px; }
+
+/* ---------- precisa da pessoa: o destaque âmbar, de perto, de longe e de muito longe ---------- */
+/* De perto: a borda âmbar, uma faixa âmbar no topo e o ponto do estado pulsando. A faixa é uma sombra por dentro (não
+   muda o tamanho de nada); o cartão aberto e o alvo de um arraste continuam com o destaque deles por fora. */
+.node.pede { border-color: color-mix(in srgb, var(--warn) 72%, var(--line)); }
+.node.pede:not(.sel):not(.alvo) { box-shadow: inset 0 3px 0 var(--warn), var(--sh); }
+.node.pede.sel:not(.alvo) { box-shadow: inset 0 3px 0 var(--warn), 0 0 0 1px var(--c), var(--sh); }
+.node.pede.alvo { box-shadow: inset 0 3px 0 var(--warn), 0 0 0 2px var(--accent), 0 0 0 7px color-mix(in srgb, var(--accent) 22%, transparent), var(--sh); }
+.node.pede:hover { border-color: var(--warn); }
+.node.pede.sel { border-color: var(--c); }
+.node.pede .st.wait i { animation: pede-pulso 1.8s ease-out infinite; }
+@keyframes pede-pulso { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--warn) 60%, transparent); } 100% { box-shadow: 0 0 0 7px transparent; } }
+/* Quem pediu menos movimento fica com o halo parado do estado (estados.css). */
+@media (prefers-reduced-motion: reduce) { .node.pede .st.wait i { animation: none; } }
+/* De longe (zoom abaixo de 45%): sem sombra e sem animação (as regras de desempenho do app.css). O destaque é a borda
+   âmbar grossa nos três lados que a barra da conta não ocupa e o fundo chapado puxado para o âmbar. */
+.longe .node.pede { border-top: 6px solid var(--warn); border-right: 6px solid var(--warn); border-bottom: 6px solid var(--warn); border-left-color: var(--c); background: color-mix(in srgb, var(--warn) 16%, var(--surface)); }
+.longe .react-flow__node:not(.dragging) > .node.pede:not(.sel):not(.alvo) { box-shadow: none; }
+.longe .node.pede .st.wait i { animation: none; }
+/* O esmaecido de longe mistura as cores com o fundo do quadro, sem `opacity` (app.css): o âmbar também. */
+.longe .node.pede.dim:not(.alvo) { border-top-color: color-mix(in srgb, var(--warn) 30%, var(--bg)); border-right-color: color-mix(in srgb, var(--warn) 30%, var(--bg)); border-bottom-color: color-mix(in srgb, var(--warn) 30%, var(--bg)); background: color-mix(in srgb, color-mix(in srgb, var(--warn) 16%, var(--surface)) 30%, var(--bg)); }
+/* De muito longe (abaixo de 20%) a borda tem menos de um pixel na tela: o bloco inteiro fica âmbar. */
+.muito-longe .node.pede { background: color-mix(in srgb, var(--warn) 42%, var(--surface)); }
+.muito-longe .node.pede.dim:not(.alvo) { background: color-mix(in srgb, color-mix(in srgb, var(--warn) 42%, var(--surface)) 30%, var(--bg)); }

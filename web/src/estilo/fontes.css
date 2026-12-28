@@ -1,0 +1,11 @@
+/* Fontes empacotadas pelo @fontsource (o Quadro funciona sem internet) e o CSS do React Flow numa camada, para que
+   as classes de app.css sempre vençam. */
+@import '@xyflow/react/dist/style.css' layer(xyflow);
+@import '@fontsource/geist/latin-400.css';
+@import '@fontsource/geist/latin-500.css';
+@import '@fontsource/geist/latin-600.css';
+@import '@fontsource/geist-mono/latin-400.css';
+@import '@fontsource/geist-mono/latin-500.css';
+@import '@fontsource/geist-mono/latin-600.css';
+@import '@fontsource/instrument-serif/latin-400.css';
+@import '@fontsource/instrument-serif/latin-400-italic.css';

@@ -1,0 +1,67 @@
+/* A aba "Custos": a semana num cartão de quatro números, e as somas em listas com uma barra fina (a mais
+   cara é a barra cheia) e tabelas densas, no mesmo desenho da aba Contas. O desconhecido fica apagado, nunca como zero. */
+
+.cst .iw { max-width: 1360px; }
+.cst .ih { align-items: flex-end; margin-bottom: 12px; }
+.cst .ih p { margin-bottom: 0; max-width: 820px; }
+.cst .iw > .caixa { margin-bottom: 12px; }
+.cst code { font: 11.5px var(--f-mono); word-break: break-all; }
+.cst-acoes { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.cst-mudo { color: var(--ink-3); }
+small.cst-mudo { font-size: 11px; }
+.cst-mini { margin: 6px 0 0; color: var(--ink-3); font-size: 12.5px; }
+.cst-fontes { margin: 0 0 12px; color: var(--ink-2); font-size: 12.5px; }
+
+.cst-semana { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 14px; }
+.cst-semana > div { display: grid; gap: 2px; padding: 12px 16px; border-left: 1px solid var(--line); min-width: 0; }
+.cst-semana > div:first-child { border-left: 0; }
+.cst-semana small { color: var(--ink-3); font-size: 12px; }
+.cst-semana b { font: 600 20px/1.2 var(--f-ui); letter-spacing: -.01em; }
+.cst-semana > div:first-child b { color: var(--accent); }
+.cst-sobe { color: var(--warn); font-weight: 600; }
+.cst-desce { color: var(--ok); font-weight: 600; }
+
+.cst-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(540px, 1fr)); gap: 0 24px; }
+.cst-sec { margin-top: 20px; min-width: 0; }
+.cst-h { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.cst-h h2 { margin: 0; font: 600 15px var(--f-ui); letter-spacing: -.01em; }
+.cst-h small { color: var(--ink-3); font-size: 12px; }
+
+.cst-lista, .cst-caros { list-style: none; margin: 0; padding: 6px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font-size: 12.5px; }
+.cst-lista li { display: grid; grid-template-columns: minmax(0, 1fr) 80px auto 34px; align-items: center; gap: 10px; padding: 5px 0; border-top: 1px solid var(--line); }
+.cst-lista.cst-tempo li { grid-template-columns: 92px minmax(0, 1fr) auto; }
+.cst-lista li:first-child { border-top: 0; }
+.cst-lista li small { color: var(--ink-3); font-size: 11.5px; text-align: right; }
+.cst-lista li.cst-mais { display: block; color: var(--ink-3); font-size: 12px; }
+.cst-rot { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+a.cst-rot { color: var(--ink); text-decoration: none; }
+a.cst-rot:hover { text-decoration: underline; }
+.cst-barra { display: block; height: 6px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.cst-barra i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+
+.cst-caros { counter-reset: caro; }
+.cst-caros li { counter-increment: caro; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+.cst-caros li:first-child { border-top: 0; }
+.cst-caros li::before { content: counter(caro); color: var(--ink-3); font: 11px var(--f-mono); }
+
+.cst-rolar { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.cst-tab { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.cst-tab th { text-align: left; font: 500 10.5px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--surface-2); white-space: nowrap; }
+.cst-tab td { padding: 7px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+.cst-tab tbody tr:first-child td { border-top: 0; }
+.cst-tab td small { color: var(--ink-3); }
+.cst-tab td.mono { white-space: nowrap; }
+.cst-item { max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cst-item a { color: var(--ink); }
+
+/* A primeira leitura (comum/Esqueleto.tsx): a linha das fontes, a faixa da semana e as duas primeiras tabelas. */
+.cst-esq > .esq-linha { margin-bottom: 12px; }
+.cst-esq .cst-semana > div { gap: 7px; }
+.cst-esq .cst-valor-esq { height: 18px; }
+.cst-esq .cst-sec { display: grid; gap: 10px; align-content: start; }
+
+@media (max-width: 900px) {
+  .cst-semana { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cst-semana > div:nth-child(3) { border-left: 0; }
+  .cst-grade { grid-template-columns: minmax(0, 1fr); }
+}

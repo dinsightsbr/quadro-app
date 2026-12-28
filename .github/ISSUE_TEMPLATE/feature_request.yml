@@ -1,0 +1,39 @@
+name: Feature request
+description: Suggest an idea or an improvement for Quadro.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea! English or Portuguese are both fine.
+        Some things are out on purpose, such as switching accounts by itself and approving permissions without a click (see CONTRIBUTING.md).
+
+        **This page is public. Don't paste tokens, API keys, e-mail addresses or parts of private conversations.**
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: The idea
+      description: How would you like it to work? Mock-ups or sketches are welcome.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to work on this myself.

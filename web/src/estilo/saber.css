@@ -1,0 +1,65 @@
+/* A lista por estado, a versão do Quadro em Máquinas e o botão "Avisos". */
+
+/* As linhas de um grupo num bloco só, separadas por um fio, com a mesma altura; o grupo que pede você em destaque; a
+   máquina com o ponto do estado. */
+.lista-estado { max-width: 1080px; margin: 0 auto; padding: 22px 24px 40px; display: grid; gap: 4px; overflow: auto; height: 100%; align-content: start; font-variant-numeric: tabular-nums; }
+.lista-estado.vazia { justify-items: center; gap: 6px; color: var(--ink-3); font-size: 13px; padding-top: 64px; text-align: center; }
+.lista-estado.vazia b { color: var(--ink); font-size: 15px; font-weight: 600; }
+.lista-estado.vazia p { margin: 0; max-width: 460px; text-wrap: pretty; }
+.le-hd, .le-r { display: grid; grid-template-columns: minmax(0, 1fr) 120px 140px 150px 80px; gap: 12px; align-items: center; }
+.le-hd { font: 500 10.5px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding: 0 14px 8px 15px; border-bottom: 1px solid var(--line); }
+.lista-estado section { display: grid; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; box-shadow: var(--sh); }
+.le-gh { display: flex; align-items: center; gap: 8px; margin: 0; padding: 9px 14px; font-size: 12.5px; font-weight: 600; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.lista-estado section + section { margin-top: 12px; }
+.lista-estado > .le-hd + section { margin-top: 10px; }
+.le-gh small { font: 500 11px var(--f-mono); color: var(--ink-3); }
+.lista-estado section:has(.le-gh .st.wait) { border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); }
+.lista-estado section:has(.le-gh .st.wait) .le-gh { background: color-mix(in srgb, var(--warn) 9%, var(--surface)); }
+.le-r { width: 100%; min-height: 48px; text-align: left; border: 0; border-top: 1px solid var(--line); box-shadow: inset 3px 0 0 var(--c, var(--line)); border-radius: 0; background: var(--surface); color: var(--ink); padding: 8px 14px 8px 15px; font: inherit; font-size: 13px; cursor: pointer; transition: background-color .15s ease-out; }
+.le-gh + .le-r { border-top: 0; }
+.le-r:hover { background: var(--surface-2); }
+.le-r:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.le-r b { font-weight: 500; min-width: 0; overflow-wrap: anywhere; text-wrap: pretty; }
+.le-r b small { display: block; font-weight: 400; font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
+/* Com o bloco CI em cima, a lista passa da altura da tela mais cedo. A coluna não cresce com o texto que não quebra
+   (o bloco e as linhas encolhem com reticências), e cada grupo fica com a altura do conteúdo: quem rola é a lista, e
+   nenhum grupo é espremido. */
+.lista-estado { grid-template-columns: minmax(0, 1fr); grid-auto-rows: max-content; }
+/* A espera por algo de fora, em azul neutro (nunca âmbar), e o CI que falhou, em vermelho. */
+.le-r b .le-espera { font-size: 11.5px; margin-top: 2px; }
+.le-r b small.le-ci { color: var(--bad); font-weight: 500; }
+.lista-estado section:has(.le-gh .st.espera) { border-color: color-mix(in srgb, var(--espera) 32%, var(--line)); }
+.lista-estado section:has(.le-gh .st.espera) .le-gh { background: color-mix(in srgb, var(--espera) 8%, var(--surface)); }
+.le-r .c { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.le-r .c.maq.fora { color: var(--bad); }
+@media (prefers-reduced-motion: reduce) { .le-r { transition: none; } }
+.le-r .conta .pt { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--ink-3)); flex: none; }
+.le-r .n { font: 400 11.5px var(--f-mono); color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 760px) {
+  .le-hd { display: none; }
+  .le-r { grid-template-columns: minmax(0, 1fr) auto; }
+  .le-r .conta, .le-r .n:nth-of-type(4) { display: none; }
+}
+
+/* A versão do Quadro, na linha de cada máquina (tela Máquinas). */
+.maqpop li .ver { grid-column: 1 / -1; display: grid; gap: 4px; font-size: 11.5px; color: var(--ink-2); border-top: 1px dashed var(--line); padding-top: 5px; }
+.maqpop li .ver.lendo { color: var(--ink-3); }
+.ver-l { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ver-l code { font-size: 11px; }
+.ver-e { font: 500 10.5px var(--f-mono); border-radius: 99px; padding: 1px 8px; border: 1px solid var(--line); color: var(--ink-3); }
+.ver-e.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+.ver-e.aviso { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); background: var(--warn-weak); }
+.ver-l .btn { margin-left: auto; }
+.maqpop li .ver-n { grid-column: auto; color: var(--ink-3); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ver[data-tom='aviso'] .ver-n { color: var(--ink-2); }
+/* O Claude Agent SDK deste Quadro e o publicado: uma linha discreta; com versão nova, na cor de aviso. */
+.ver-c { display: grid; gap: 6px; border: 1px solid var(--line); border-radius: 10px; padding: 8px; background: var(--surface-2); }
+.maqpop li .ver-c small { grid-column: auto; color: var(--ink-2); }
+.ver-c .row { display: flex; justify-content: flex-end; gap: 6px; }
+.maqs .nova { color: var(--warn); }
+
+/* "Avisos" ligado: o ponto na cor de destaque. */
+.btn.avisos.on { color: var(--ink); }
+
+/* Precisa de você: cada motivo numa linha, embaixo do título. */
+.le-precisa { font-size: 11.5px; font-weight: 400; margin-top: 2px; }

@@ -1,0 +1,10 @@
+/* O estado de uma máquina (web/src/comum/maquina.tsx), igual em todas as telas: verde ligada, vermelho fora do ar
+   e cinza simulada. */
+
+.mq-ponto { display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ok) 18%, transparent); }
+.mq-ponto.fora { background: var(--bad); box-shadow: 0 0 0 2px color-mix(in srgb, var(--bad) 18%, transparent); }
+.mq-ponto.simulada { background: var(--ink-3); box-shadow: none; }
+
+.mq-est { --t: var(--ok); display: inline-flex; align-items: center; gap: 4px; flex: none; white-space: nowrap; border-radius: 99px; padding: 0 7px 0 5px; height: 18px; font: 500 11px var(--f-ui); color: var(--t); background: color-mix(in srgb, var(--t) 11%, transparent); border: 1px solid color-mix(in srgb, var(--t) 38%, transparent); }
+.mq-est.fora { --t: var(--bad); }
+.mq-est.simulada { --t: var(--ink-3); }

@@ -1,0 +1,73 @@
+/* A faixa "Retomar" acima do compositor: só os tokens, nos dois temas. Âmbar quando depende da pessoa (o reinício ou
+   o teto); neutra quando foi a pessoa que encerrou. */
+.retomar { --f: var(--ink-3); display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 4px 10px; margin: 0 14px; padding: 9px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface-2); box-shadow: inset 3px 0 0 var(--f); flex: none; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
+.retomar.pede { --f: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); background: var(--warn-weak); }
+.retomar .rt-ic { color: var(--f); padding-top: 1px; display: inline-flex; }
+.retomar .rt-txt { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; text-wrap: pretty; }
+.retomar .rt-txt b { color: var(--ink); font-weight: 600; }
+.retomar.pede .rt-txt b { color: var(--warn); }
+.retomar .rt-erro { color: var(--bad); font-weight: 500; }
+.retomar .btn { align-self: center; min-height: 32px; }
+/* O limite da conta: a mesma faixa, com dois botões. Eles ficam um embaixo do outro, à direita; quando a faixa é
+   estreita, vão para uma linha própria, embaixo do texto, e nunca por cima dele. */
+.retomar.limite { container-type: inline-size; }
+.retomar .rt-acoes { display: flex; flex-direction: column; align-items: stretch; gap: 6px; align-self: center; }
+.retomar .rt-acoes .btn { white-space: nowrap; justify-content: center; }
+@container (max-width: 520px) {
+  .retomar.limite .rt-acoes { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; }
+}
+
+/* O que roda em segundo plano: uma faixa de uma linha acima do campo, que abre a lista das tarefas. */
+.spl { margin: 0 14px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface-2); flex: none; min-height: 0; display: grid; }
+.spl-faixa { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; padding: 6px 10px; border: 0; background: none; color: var(--ink-2); font: inherit; font-size: 12.5px; text-align: left; cursor: pointer; border-radius: 10px; }
+.spl-faixa:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.spl-faixa b { flex: none; color: var(--ink); font-weight: 600; }
+.spl-faixa .st { flex: none; gap: 0; }
+.spl-qual { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-3); }
+.spl-faixa > svg { flex: none; transition: transform .12s; }
+.spl.aberta .spl-faixa > svg { transform: rotate(180deg); }
+.spl-lista { list-style: none; margin: 0; padding: 2px 10px 8px; display: grid; gap: 8px; max-height: min(42vh, 360px); overflow-y: auto; border-top: 1px solid var(--line); }
+.sp-item { display: grid; gap: 4px; padding: 8px 0 0; font-size: 12.5px; min-width: 0; }
+.sp-item + .sp-item { border-top: 1px solid var(--line); }
+.sp-cab { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.sp-cab b { color: var(--ink); font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.sp-tipo { flex: none; padding: 0 6px; border-radius: 6px; border: 1px solid var(--line-2); color: var(--ink-3); font-size: 10.5px; line-height: 16px; text-transform: uppercase; letter-spacing: .03em; }
+.sp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--ink-3); font-size: 11.5px; }
+.sp-resumo { margin: 0; color: var(--ink-2); overflow-wrap: anywhere; }
+.sp-pedido summary { cursor: pointer; color: var(--ink-3); font-size: 11.5px; }
+.sp-pedido pre { margin: 4px 0 0; padding: 8px 10px; max-height: 160px; overflow: auto; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font: 11.5px/1.45 var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace); color: var(--ink-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+.sp-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sp-nota { color: var(--ink-3); font-size: 11.5px; line-height: 1.4; }
+.spl-lista > .sp-nota { padding-top: 6px; border-top: 1px solid var(--line); }
+.sp-erro { margin: 0; color: var(--bad); font-size: 12px; }
+@media (max-width: 760px) {
+  .spl { margin: 0 10px; }
+  .spl-faixa { min-height: 44px; }
+  .sp-acoes .btn { min-height: 44px; }
+}
+/* O painel estreito (a mesma consulta de leitura.css): a faixa fica curta, com o botão ao lado e alvo de 44 px, e o fio
+   cede até 64 px (como com a pergunta ao lado), para o compositor inteiro continuar acima das ações. A explicação longa
+   fica no título da faixa. */
+@media (max-width: 760px) {
+  .retomar { margin: 0 10px; padding: 7px 10px; gap: 2px 8px; }
+  .retomar .rt-mais { display: none; }
+  .retomar .btn { min-height: 44px; }
+  .col-fio:has(.retomar) .thread { min-height: 64px; }
+}
+/* "Continuar aqui": a mesma faixa, no lugar do campo de mensagem da conversa aberta por fora. Não há campo embaixo
+   dela, por isso a margem de baixo; o motivo de não poder fica sempre à vista, e nunca só na dica do botão. */
+.retomar.de-fora { margin-bottom: 12px; }
+.retomar.de-fora { container-type: inline-size; }
+/* Com os detalhes do painel abertos (a lista de contas) sobra pouca altura: o fio cede, e a faixa não é cortada. */
+.col-fio:has(.retomar.de-fora) .thread { min-height: 64px; }
+/* Na faixa estreita (o painel na janela estreita) o botão vai para uma linha própria, embaixo do texto, e nunca por
+   cima dele. */
+@container (max-width: 400px) {
+  .retomar.de-fora > .btn { grid-column: 1 / -1; justify-self: end; }
+}
+.retomar.de-fora[data-continuar-aqui="pode"] { --f: var(--accent, var(--ink-3)); }
+.retomar.de-fora [data-motivo] { color: var(--ink-2); }
+@media (max-width: 760px) {
+  .retomar.de-fora { margin-bottom: 10px; }
+  .retomar.de-fora .rt-mais { display: inline; }
+}

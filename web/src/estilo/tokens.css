@@ -1,0 +1,147 @@
+/* Os tokens de cor e de medida, nos dois temas. O tema escuro é o padrão; o claro vale quando o sistema pede ou
+   quando <html data-theme="light">. --a-<cor> é a cor de cada conta, na ordem do cadastro. */
+:root {
+  --bg: #0c0f14;
+  --dots: #1f2631;
+  --surface: #141920;
+  --surface-2: #1a2029;
+  --surface-3: #222934;
+  --goal: #151b27;
+  --line: #242b36;
+  --line-2: #323a47;
+  --ink: #e8ecf2;
+  --ink-2: #a2acba;
+  --ink-3: #8e99aa; /* contraste de 5,1:1 na surface-3 */
+  --accent: #93a6ff;
+  --edge: #364050;
+  --region: rgba(255, 255, 255, 0.018);
+  --region-line: rgba(255, 255, 255, 0.065);
+  --warn: #f0c252;
+  --warn-weak: rgba(240, 194, 82, 0.11);
+  /* A espera por algo de fora (CI, revisão, janela da conta): azul neutro, separado do âmbar de "Precisa de você". */
+  --espera: #8dbfe6;
+  --espera-weak: rgba(141, 191, 230, 0.12);
+  --ok: #6dd39a;
+  --ok-weak: rgba(109, 211, 154, 0.11);
+  --bad: #ff7b7b;
+  --bad-weak: rgba(255, 123, 123, 0.11);
+  --iss: #6dd39a;
+  --pr: #b9a0ff;
+  --a-azul: #7da5ff;
+  --a-roxo: #c495ff;
+  --a-verde: #4fd2c4;
+  --a-laranja: #ffa35b;
+  --a-rosa: #f485b7;
+  --a-lima: #c5dc62;
+  --a-api: #e2c14c;
+  --age1: #4a4535;
+  --age2: #7d6638;
+  --age3: #c08840;
+  --age4: #f2a553;
+  /* Cor do assunto: --q-<cor> é o tom forte (amostra, minimapa, faixa da filha) e --q-<cor>-bg, o fundo do cartão. */
+  --q-vermelho: #f47067; --q-vermelho-bg: #4a2a2a; --q-laranja: #f0883e; --q-laranja-bg: #4d3220; --q-amarelo: #e3b341; --q-amarelo-bg: #423d1e; --q-verde: #5fcf80; --q-verde-bg: #23422f;
+  --q-turquesa: #39c5cf; --q-turquesa-bg: #1b4046; --q-azul: #6cb6ff; --q-azul-bg: #25395a; --q-roxo: #b083f0; --q-roxo-bg: #3a2f58; --q-rosa: #f778ba; --q-rosa-bg: #4b2a44;
+  --warn-q: #f0c252;
+  /* Cor do grupo: quanto do tom forte (--q-<cor>) vai no fundo da área do repositório. */
+  --gq: 38%;
+  --sh: 0 1px 0 rgba(255, 255, 255, 0.035) inset, 0 16px 32px -18px rgba(0, 0, 0, 0.8);
+  --sh-lg: 0 32px 80px -32px rgba(0, 0, 0, 0.85);
+  --f-ui: 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --f-goal: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --bg: #f1f2f5;
+    --dots: #d2d7e0;
+    --surface: #ffffff;
+    --surface-2: #f5f6f9;
+    --surface-3: #eceef3;
+    --goal: #f6f7fe;
+    --line: #e1e4eb;
+    --line-2: #cbd1db;
+    --ink: #131921;
+    --ink-2: #4a5464;
+    --ink-3: #5f6874; /* contraste de 4,9:1 na surface-3 */
+    --accent: #3d53d6;
+    --edge: #bcc4d1;
+    --region: rgba(30, 40, 70, 0.024);
+    --region-line: rgba(30, 40, 70, 0.085);
+    --warn: #8a5800; /* contraste de 5,4:1 na pílula de aviso */
+    --warn-weak: #fcf1d5;
+  --espera: #1f6392;
+  --espera-weak: #e4f0f9;
+    --ok: #1b7a4a;
+    --ok-weak: #e1f3e8;
+    --bad: #b33434; /* contraste de 5,1:1 no fundo de erro */
+    --bad-weak: #fbe6e6;
+    --iss: #1b7a4a;
+    --pr: #7444d4;
+    --a-azul: #2e64de;
+    --a-roxo: #8346dc;
+    --a-verde: #0b8d82;
+    --a-laranja: #cc6014;
+    --a-rosa: #cd3779;
+    --a-lima: #66780f;
+    --a-api: #8a6a00;
+    --age1: #eee3c8;
+    --age2: #e0bf84;
+    --age3: #cc883a;
+    --age4: #9e4b18;
+  --q-vermelho: #d9453d; --q-vermelho-bg: #fde2e0; --q-laranja: #d9731a; --q-laranja-bg: #fde6cf; --q-amarelo: #c59a00; --q-amarelo-bg: #fbf0b8; --q-verde: #2f9e52; --q-verde-bg: #d9f2dc;
+  --q-turquesa: #0f9aa0; --q-turquesa-bg: #d0f1ee; --q-azul: #3577e0; --q-azul-bg: #d9e8fd; --q-roxo: #8250df; --q-roxo-bg: #e8e0fc; --q-rosa: #d6409f; --q-rosa-bg: #fbdfee;
+  --warn-q: #855600;
+  --gq: 26%;
+    --sh: 0 1px 2px rgba(16, 24, 40, 0.06), 0 12px 28px -16px rgba(16, 24, 40, 0.28);
+    --sh-lg: 0 30px 70px -30px rgba(16, 24, 40, 0.38);
+    color-scheme: light;
+  }
+}
+
+:root[data-theme='light'] {
+  --bg: #f1f2f5;
+  --dots: #d2d7e0;
+  --surface: #ffffff;
+  --surface-2: #f5f6f9;
+  --surface-3: #eceef3;
+  --goal: #f6f7fe;
+  --line: #e1e4eb;
+  --line-2: #cbd1db;
+  --ink: #131921;
+  --ink-2: #4a5464;
+  --ink-3: #5f6874;
+  --accent: #3d53d6;
+  --edge: #bcc4d1;
+  --region: rgba(30, 40, 70, 0.024);
+  --region-line: rgba(30, 40, 70, 0.085);
+  --warn: #8a5800;
+  --warn-weak: #fcf1d5;
+  --espera: #1f6392;
+  --espera-weak: #e4f0f9;
+  --ok: #1b7a4a;
+  --ok-weak: #e1f3e8;
+  --bad: #b33434;
+  --bad-weak: #fbe6e6;
+  --iss: #1b7a4a;
+  --pr: #7444d4;
+  --a-azul: #2e64de;
+  --a-roxo: #8346dc;
+  --a-verde: #0b8d82;
+  --a-laranja: #cc6014;
+  --a-rosa: #cd3779;
+  --a-lima: #66780f;
+  --a-api: #8a6a00;
+  --age1: #eee3c8;
+  --age2: #e0bf84;
+  --age3: #cc883a;
+  --age4: #9e4b18;
+  --q-vermelho: #d9453d; --q-vermelho-bg: #fde2e0; --q-laranja: #d9731a; --q-laranja-bg: #fde6cf; --q-amarelo: #c59a00; --q-amarelo-bg: #fbf0b8; --q-verde: #2f9e52; --q-verde-bg: #d9f2dc;
+  --q-turquesa: #0f9aa0; --q-turquesa-bg: #d0f1ee; --q-azul: #3577e0; --q-azul-bg: #d9e8fd; --q-roxo: #8250df; --q-roxo-bg: #e8e0fc; --q-rosa: #d6409f; --q-rosa-bg: #fbdfee;
+  --warn-q: #855600;
+  --gq: 26%;
+  --sh: 0 1px 2px rgba(16, 24, 40, 0.06), 0 12px 28px -16px rgba(16, 24, 40, 0.28);
+  --sh-lg: 0 30px 70px -30px rgba(16, 24, 40, 0.38);
+  color-scheme: light;
+}
