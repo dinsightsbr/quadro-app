@@ -154,7 +154,7 @@ function Conectar({ tetoPadrao, agir, aoFechar }: { tetoPadrao: number; agir: (f
       {tetoUsd === null && <p className="note warn">O teto é um valor em dólares, de 1 a 10.000.</p>}
       {forma && <p className="note warn">Isto não parece uma chave da API: {forma}.</p>}
       <p className="note">
-        A chave vai para um arquivo só desta máquina (0600) e não é mostrada de novo, nem em parte. Sem a chave aqui, a conta nasce sem chave, e você a grava à mão no arquivo (o comando está no README, "Conectar conta API"). O Quadro não testa a chave: se ela estiver errada, a primeira mensagem responde com o erro da Anthropic. O gasto que conta para o teto é o das sessões do Quadro nesta conta.
+        A chave vai para um arquivo só desta máquina (0600) e não é mostrada de novo, nem em parte. Sem a chave aqui, a conta nasce sem chave, e você a grava depois: em "Gravar a chave", ou à mão no arquivo que aparece ali. O Quadro não testa a chave: se ela estiver errada, a primeira mensagem responde com o erro da Anthropic. O gasto que conta para o teto é o das sessões do Quadro nesta conta.
       </p>
       <div className="cnt-api-b">
         <button type="submit" className="btn sm pri" disabled={!pode}>
@@ -242,7 +242,7 @@ function LinhaDaContaApi({ c, agir }: { c: ContaApiDaTela; agir: (f: () => Promi
           {forma && <p className="note warn">Isto não parece uma chave da API: {forma}.</p>}
           {c.arquivoDaChave && (
             <p className="note">
-              Ou grave à mão no arquivo <code>{c.arquivoDaChave}</code> (0600; o comando está no README, "Conectar conta API").
+              Ou grave à mão no arquivo <code>{c.arquivoDaChave}</code> só com a chave dentro. Ele precisa ser seu e ter a permissão 0600 (<code>chmod 600</code>).
             </p>
           )}
         </form>

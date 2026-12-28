@@ -286,8 +286,11 @@ test('parear troca o código de uso único por um token guardado em 0600 dos doi
   const notebook = await maquina('Notebook');
   // Na máquina sem navegador, pedir o código exige o token local (o arquivo 0600 de quem roda o Quadro).
   expect((await api(servidor, '/api/maquinas/codigo', { corpo: {}, token: null })).status).toBe(401);
-  const codigo = (await api(servidor, '/api/maquinas/codigo', { corpo: {} })).dados.codigo as string;
+  const aberto = (await api(servidor, '/api/maquinas/codigo', { corpo: {} })).dados;
+  const codigo = aberto.codigo as string;
   expect(codigo).toMatch(/^\d{4}-\d{4}$/);
+  // A outra máquina pede os dois: sem o caminho do soquete, o código sozinho não pareia.
+  expect(aberto.soquete).toBe(servidor.soquete);
 
   const errado = await api(notebook, '/api/maquinas', { corpo: { host: 'servidor', soquete: servidor.soquete, codigo: codigo === '0000-0000' ? '1111-1111' : '0000-0000' } });
   expect(errado.dados).toMatchObject({ ok: false });

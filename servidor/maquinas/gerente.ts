@@ -24,6 +24,8 @@ export type DepsMaquinas = {
   arquivo: string;
   /** Nome desta máquina (`cfg.maquina`). */
   nome: string;
+  /** O soquete desta máquina (`cfg.soquete`): vai junto do código, porque a outra pede os dois. */
+  soquete: string | null;
   simular: boolean;
   agora: () => number;
   /** Abre a ligação com uma máquina: o túnel SSH; nos testes, um soquete daqui. */
@@ -193,7 +195,7 @@ export async function criarGerenteDeMaquinas(d: DepsMaquinas) {
       const recusa = (mensagem: string): ResultadoAcao => ({ ok: false, simulado: false, mensagem, passos });
       if (!hostValido(p.host)) return recusa('Nome de host SSH inválido: use o nome de um Host do ~/.ssh/config.');
       if (HOSTS_RESERVADOS.has(p.host.toLowerCase())) return recusa(`O nome "${p.host}" é reservado pelo Quadro e não serve de id de máquina. Dê outro nome ao Host no ~/.ssh/config.`);
-      if (!soqueteValido(p.soquete)) return recusa('Caminho do soquete inválido: use o caminho absoluto que o scripts/parear.ts mostrou, como /home/voce/.quadro-app/quadro.sock.');
+      if (!soqueteValido(p.soquete)) return recusa('Caminho do soquete inválido: use o caminho absoluto que a outra máquina mostrou junto com o código, como /home/voce/.quadro-app/quadro.sock.');
       if (!/^\d{4}[- ]?\d{4}$/.test(p.codigo.trim())) return recusa('O código tem 8 dígitos, como 1234-5678.');
       if (problema) return recusa(problema);
       if (d.simular) return { ok: true, simulado: true, mensagem: `Simulação: nenhum túnel foi aberto e nenhum código foi trocado. A máquina ${p.host} seria pareada.`, passos };
@@ -247,7 +249,7 @@ export async function criarGerenteDeMaquinas(d: DepsMaquinas) {
     // ---------- o lado que recebe ----------
 
     /** Código de uso único para a máquina nova mostrar (`scripts/parear.ts`). */
-    abrirCodigo: (): { codigo: string; expiraEm: number } => pareamento.abrir(),
+    abrirCodigo: (): { codigo: string; expiraEm: number; soquete: string | null } => ({ ...pareamento.abrir(), soquete: d.soquete }),
     async trocarCodigo(codigo: string, nome: string): Promise<{ token: string; maquina: string } | { erro: string }> {
       if (problema) return { erro: problema };
       const r = pareamento.trocar(codigo);

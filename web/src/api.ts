@@ -249,7 +249,7 @@ export const api = {
   parear: (p: { host: string; soquete: string; codigo: string }) => pedir<ResultadoAcao>('/maquinas', p),
   esquecerMaquina: (id: string) => pedir<ResultadoAcao>(`/maquinas/${encodeURIComponent(id)}/esquecer`, {}),
   /** O código de pareamento desta máquina (é ela quem dá o token). */
-  codigoDePareamento: () => pedir<{ codigo: string; expiraEm: number }>('/maquinas/codigo', {}),
+  codigoDePareamento: () => pedir<{ codigo: string; expiraEm: number; soquete: string | null }>('/maquinas/codigo', {}),
   /**
    * Quem coordena a passagem é sempre o servidor local, mesmo quando o assunto sai de outra máquina. `visto`: a assinatura
    * da lista que a pessoa conferiu.

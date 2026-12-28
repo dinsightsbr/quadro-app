@@ -235,6 +235,7 @@ test('gerente parado não abre ligação: chamar, atualizar, acesso e quadros fi
   const g = await criarGerenteDeMaquinas({
     arquivo,
     nome: 'Notebook',
+    soquete: null,
     simular: false,
     agora: Date.now,
     aoMudar: () => {},

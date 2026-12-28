@@ -487,6 +487,7 @@ export async function criarApp(
   const maquinas = await criarGerenteDeMaquinas({
     arquivo: cfg.arquivoMaquinas,
     nome: cfg.maquina,
+    soquete: cfg.soquete,
     simular: cfg.simular,
     agora,
     ligar: sobrepor.ligar ?? ((m) => ligacaoPorTunel({ ssh: cfg.bin.ssh, host: m.host, soqueteRemoto: m.soquete, pastaDados: cfg.pastaDados })),

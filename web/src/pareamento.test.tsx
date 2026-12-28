@@ -11,11 +11,13 @@ import { CodigoDePareamento } from './quadro/Maquinas.tsx';
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 let chamadas: { url: string; corpo: unknown }[];
+let soquete: string | null;
 beforeEach(() => {
+  soquete = '/home/voce/.quadro-app/quadro.sock';
   chamadas = [];
   vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
     chamadas.push({ url, corpo: JSON.parse(String(init?.body ?? 'null')) });
-    return new Response(JSON.stringify({ codigo: '1234-5678', expiraEm: Date.now() + 600_000 }), { status: 200, headers: { 'content-type': 'application/json' } });
+    return new Response(JSON.stringify({ codigo: '1234-5678', expiraEm: Date.now() + 600_000, soquete }), { status: 200, headers: { 'content-type': 'application/json' } });
   });
 });
 const montadas: (() => void)[] = [];
@@ -42,4 +44,18 @@ test('o código de pareamento desta máquina só sai com o clique, com a validad
   expect(chamadas).toEqual([{ url: '/api/maquinas/codigo', corpo: {} }]);
   expect(div.textContent).toContain('1234-5678');
   expect(div.textContent).toContain('uma vez só');
+});
+
+test('junto do código vem o caminho do soquete, que a outra máquina também pede', async () => {
+  const div = await montar(<CodigoDePareamento avisar={() => {}} />);
+  await act(async () => div.querySelector('button')!.click());
+  expect(div.querySelector('.parcod code')?.textContent).toBe('/home/voce/.quadro-app/quadro.sock');
+});
+
+test('sem soquete, a tela diz que outra máquina não chega a esta', async () => {
+  soquete = null;
+  const div = await montar(<CodigoDePareamento avisar={() => {}} />);
+  await act(async () => div.querySelector('button')!.click());
+  expect(div.querySelector('.parcod code')).toBeNull();
+  expect(div.textContent).toContain('QUADRO_SOQUETE=0');
 });

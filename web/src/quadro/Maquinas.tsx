@@ -15,7 +15,7 @@ import '../estilo/confianca.css';
 
 /** Esta máquina dá o token: o código de uso único aparece só aqui, para digitar no quadro da outra. */
 export function CodigoDePareamento({ avisar }: { avisar: (texto: string, erro?: boolean) => void }) {
-  const [codigo, setCodigo] = useState<{ codigo: string; expiraEm: number } | null>(null);
+  const [codigo, setCodigo] = useState<{ codigo: string; expiraEm: number; soquete: string | null } | null>(null);
   const [ocupado, setOcupado] = useState(false);
   const gerar = () => {
     setOcupado(true);
@@ -28,7 +28,7 @@ export function CodigoDePareamento({ avisar }: { avisar: (texto: string, erro?: 
   return (
     <>
       <h4>Parear esta máquina com outra</h4>
-      <p className="note">Gere o código aqui e digite-o no quadro da outra: ela passa a ver e a conduzir os assuntos desta.</p>
+      <p className="note">Gere o código aqui e digite-o no quadro da outra, junto com o soquete que aparece: ela passa a ver e a conduzir os assuntos desta.</p>
       <div className="row">
         <button className="btn sm" disabled={ocupado} onClick={gerar}>
           Código de pareamento
@@ -38,6 +38,13 @@ export function CodigoDePareamento({ avisar }: { avisar: (texto: string, erro?: 
         <div className="parcod" role="status">
           <small>Vale até {new Date(codigo.expiraEm).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} e uma vez só</small>
           <b>{codigo.codigo}</b>
+          {codigo.soquete ? (
+            <small>
+              Soquete: <code>{codigo.soquete}</code>
+            </small>
+          ) : (
+            <small>Esta máquina está sem o soquete (QUADRO_SOQUETE=0): outra não consegue chegar a ela. Tire a variável e reinicie o Quadro.</small>
+          )}
         </div>
       )}
     </>
@@ -230,7 +237,7 @@ export function Maquinas({ maquinas, filtro, aoFiltrar, avisar, avisarAcao, reca
         </ul>
         <h4>Parear outra máquina</h4>
         <p className="note">
-          Na outra máquina, com o Quadro no ar, gere o código na tela Máquinas (ou rode <code>npm run parear</code>) e digite-o aqui: vale 10 minutos e uma troca. A ligação é um túnel SSH aberto por esta máquina.
+          Na outra máquina, com o Quadro no ar, gere o código na tela Máquinas (ou rode <code>npm run parear</code>) e digite aqui o soquete e o código que ela mostra: vale 10 minutos e uma troca. A ligação é um túnel SSH aberto por esta máquina.
         </p>
         <label>
           Host do ~/.ssh/config
