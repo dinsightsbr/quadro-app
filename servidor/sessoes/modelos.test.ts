@@ -12,10 +12,19 @@ afterEach(async () => {
 
 async function montar() {
   const base = await pastaTemp();
-  limpar.push(() => fs.rm(base, { recursive: true, force: true }));
+  const guardas: ReturnType<typeof criarGuardaDeModelos>[] = [];
+  // `anotar` grava sem ninguém esperar: a pasta só sai depois da última gravação, que senão põe um arquivo nela no meio.
+  limpar.push(async () => {
+    await Promise.all(guardas.map((g) => g.gravado()));
+    await fs.rm(base, { recursive: true, force: true });
+  });
   const arquivo = path.join(base, 'cache', 'modelos.json');
   let agora = Date.parse('2026-12-23T13:00:00Z');
-  const criar = () => criarGuardaDeModelos({ arquivo, agora: () => agora });
+  const criar = () => {
+    const g = criarGuardaDeModelos({ arquivo, agora: () => agora });
+    guardas.push(g);
+    return g;
+  };
   return { arquivo, criar, andar: (ms: number) => (agora += ms) };
 }
 
