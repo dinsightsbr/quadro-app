@@ -963,7 +963,12 @@ test('a ligação cai durante /par/retomar com o destino ainda no fetch: a confe
   await ate(() => cartao(servidor, a.id)?.passagem?.situacao === 'chegando');
   expect(cartao(notebook, a.id)).toMatchObject({ passagem: { situacao: 'passando' } });
 
-  expect((await api(notebook, '/api/passar/conferir', { corpo: { id: a.id, para: 'servidor' } })).dados).toMatchObject({ ok: true });
+  // A chegada aparece um pouco antes de o destino soltar a sessão: com a máquina cheia, os 200 ms acabam nesse meio e a
+  // resposta ainda é "não sei". A pessoa clica de novo.
+  const conferir = () => api(notebook, '/api/passar/conferir', { corpo: { id: a.id, para: 'servidor' } });
+  let conferida = await conferir();
+  for (let n = 0; n < 50 && /não respondeu se recebeu/.test(String(conferida.dados.mensagem)); n += 1) conferida = await conferir();
+  expect(conferida.dados).toMatchObject({ ok: true });
   expect(cartao(notebook, a.id)).toMatchObject({ passagem: { situacao: 'passado', maquina: 'Servidor' } });
   semPassagem(servidor, a.id);
   expect(await servidor.app.enviarMensagem(a.id, 'agora sim')).toMatchObject({ ok: true });

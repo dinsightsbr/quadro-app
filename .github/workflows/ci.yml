@@ -53,5 +53,5 @@ jobs:
 
       # Two servers on the runner, paired through a real sshd. Only sshd running as root forwards Unix sockets.
       - name: SSH tunnel, end to end
-        if: runner.os == 'Linux'
+        if: runner.os == 'Linux' && !cancelled()
         run: node testes/ensaio-tunel.mjs

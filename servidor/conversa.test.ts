@@ -485,7 +485,8 @@ async function comFilha(s: Awaited<ReturnType<typeof comAssunto>>, b: Base, escr
 
 test('sessão aberta em outro processo não ganha uma segunda instância: mensagem, troca de conta e terminal são recusados', async () => {
   const b = await preparar();
-  const { app, sdk, id, cartao } = await comAssunto(b);
+  // Como no macOS, onde só o `ps` diz o que está aberto (no Linux, sem ele, o `/proc` responde).
+  const { app, sdk, id, cartao } = await comAssunto(b, { plataforma: 'darwin' });
   expect(await app.abrirNoTerminal(id)).toMatchObject({ ok: false, mensagem: expect.stringContaining('viva no Quadro') });
   expect(await app.encerrarSessao(id)).toMatchObject({ ok: true });
 
