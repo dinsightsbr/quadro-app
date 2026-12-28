@@ -26,6 +26,9 @@ const { ListaPorEstado } = await import('./saber/Lista.tsx');
 let raiz: Root;
 let el: HTMLDivElement;
 beforeEach(() => {
+  // A Lista arredonda a hora para o minuto, e a virada do minuto refaz todas as linhas, como deve. Aqui a hora fica parada:
+  // sem isso, o teste caía quando o minuto virava entre os dois desenhos.
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-02T12:00:59.900Z') });
   el = document.createElement('div');
   document.body.append(el);
   raiz = createRoot(el);
@@ -34,6 +37,7 @@ beforeEach(() => {
 afterEach(() => {
   act(() => raiz.unmount());
   el.remove();
+  vi.useRealTimers();
 });
 
 const assunto = (n: number, mais: Partial<Assunto> = {}): Assunto =>
